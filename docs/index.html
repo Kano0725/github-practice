@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub研修 ハンドブック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--rose:#B4606C;--rose2:#F0E6E4;--bg:#F3F1EC;--ink:#3D3B39;--sub:#6B6762;--card:#FAF8F5;--line:#E3DED5;--code:#E8E5DF;--dark:#4A4745;--warn:#B4606C;--fs:16px}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-size:var(--fs);line-height:1.8}
+a{color:var(--rose)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:4px;font-size:.88em}
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;height:56px;background:#3A3836;color:#fff;display:flex;align-items:center;gap:16px;padding:0 20px;z-index:20}
+.brand{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.top button{background:transparent;color:#fff;border:1px solid #8A8680;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+#menu{font-size:18px;line-height:1;padding:6px 10px}
+#side,main{transition:transform .2s,margin-left .2s}
+body.navclosed #side{transform:translateX(-100%)}
+body.navclosed main{margin-left:auto;margin-right:auto}
+/* side */
+#side{position:fixed;top:56px;bottom:0;left:0;width:300px;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:16px 12px 40px;font-size:14px;z-index:10}
+.toc,.toc ul{list-style:none;margin:0;padding:0}
+.nch{margin-bottom:6px}
+.nct{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:6px}
+.nct span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--rose);color:#fff;font-size:12px;text-align:center;line-height:22px}
+.nch ul{margin:2px 0 8px 18px;border-left:2px solid var(--line);display:none}
+.nch.open ul{display:block}
+.nch ul a{display:block;color:var(--sub);text-decoration:none;padding:3px 10px;line-height:1.5}
+.nch ul a:hover,.nct:hover{background:var(--rose2)}
+.nch ul a.cur{color:var(--rose);font-weight:700;border-left:2px solid var(--rose);margin-left:-2px}
+/* main */
+main{margin-left:300px;padding:80px 48px 80px;max-width:1100px}
+.hero{padding:24px 0 8px}
+.hero h1{font-size:2.2em;margin:4px 0 12px;line-height:1.3}
+.lead2{color:var(--sub);margin:0 0 24px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.hc{display:block;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--rose);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.hc span{font-size:.8em;color:var(--rose);font-weight:700}.hc b{display:block;font-size:1.05em}.hc small{display:block;color:var(--sub);line-height:1.5;margin-top:4px}
+.hc:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.chap{margin:72px 0 24px;padding:28px 32px;background:#3A3836;color:#fff;border-radius:12px}
+.chap .cn{margin:0;color:#E3B4BB;font-weight:700;font-size:.9em}.chap h1{margin:2px 0 4px;font-size:1.8em;line-height:1.3}.chap .cs{margin:0;color:#C9C5BE}
+.sec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px 36px;margin:0 0 20px}
+.tag{font-size:.85em;font-weight:700;color:var(--sub);margin:0 0 2px}
+.tag::before{content:'\25C9  '}
+.sec h2{font-size:1.5em;line-height:1.4;margin:0 0 16px}
+.sec h3{font-size:1.1em;margin:0 0 6px}
+.subt{color:var(--sub);margin:-8px 0 16px}
+.body{margin:0 0 14px}
+.note{color:var(--sub);font-size:.92em;margin:12px 0 0}
+.lead{font-weight:700;color:var(--rose);margin:16px 0 0}
+.cap{font-weight:700;margin:0 0 6px}
+img{max-width:100%;height:auto}
+/* cards */
+.pts{list-style:none;padding:0;margin:0 0 14px}
+.pts li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rose);border-radius:8px;margin-bottom:10px;padding:12px 18px}
+.card2{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rose);border-radius:8px;padding:14px 18px;margin-bottom:12px}
+.card2 p{margin:0}
+.crow{display:flex;gap:20px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rose);border-radius:8px;padding:12px 18px;margin-bottom:10px}
+.crow b{flex:none;width:9em}.crow p{margin:0}
+.ncard{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rose);border-radius:8px;padding:12px 18px;margin-bottom:10px}
+.ncard p{margin:0}.nb{flex:none;width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;font-weight:700;text-align:center;line-height:34px}
+.map{display:flex;gap:14px;align-items:stretch;margin-bottom:12px}
+.map .a,.map .z{flex:1;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.map .z{border-left:5px solid var(--rose)}.map .ar{align-self:center;font-size:1.4em;color:var(--rose);font-weight:700}
+.two{display:flex;gap:28px;align-items:flex-start}.two .l{flex:1;min-width:0}.two .r{flex:0 1 38%}
+.mas{display:flex;gap:10px;align-items:center;justify-content:center}.mas img{width:30%}
+.center{text-align:center}
+.cols2{display:flex;gap:20px}.cols2>div{flex:1}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.three>div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--rose);border-radius:8px;padding:12px 16px;font-size:.95em}
+.three b{display:block;margin-bottom:4px}
+.flowlist{margin:8px 0 0;padding-left:1.6em}
+.code{background:var(--code);border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;line-height:1.7;padding:14px 20px;margin-bottom:12px;overflow-x:auto}
+.code p{margin:0}.code .c{color:#8A8680;font-family:'Noto Sans JP',sans-serif}
+.flow{display:flex;align-items:center;gap:14px;margin:12px 0 16px}.flow .box{flex:1;background:var(--dark);color:#fff;font-size:1.2em;font-weight:700;padding:22px 16px;border-radius:10px;text-align:center}
+.flow .box.gold{background:var(--rose)}.flow .box small{display:block;font-size:.65em;font-weight:400}.flow .arr{font-weight:700;white-space:nowrap;font-size:.9em}
+.bul{margin:0 0 12px;padding-left:1.6em}
+table.cs,table.bk{width:100%;border-collapse:collapse;font-size:.95em;margin-bottom:8px}
+.cs th,.bk th{background:var(--dark);color:#fff;text-align:left;padding:8px 14px;font-size:.9em}
+.cs td,.bk td{padding:8px 14px;border-bottom:1px solid var(--line);background:var(--card);vertical-align:top;line-height:1.6}
+.cs td.k,.bk td.k{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;color:var(--dark);width:38%}
+/* exercise */
+.purpose{color:var(--sub);margin:0 0 6px}.purpose b,.res b{color:var(--dark)}
+.steps{display:flex;flex-direction:column;gap:14px;margin:18px 0 16px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff;font-weight:700;text-align:center;line-height:30px;font-size:.9em;margin-top:2px}
+.b{flex:1;min-width:0}.b p{margin:0}.hint{font-size:.88em;color:var(--sub)}
+.res,.plus{padding:10px 16px;border-radius:8px;margin-top:10px}
+.res{background:var(--card);border:2px solid var(--rose)}
+.plus{background:var(--rose2);border-left:5px solid var(--rose)}
+.plus code,.res code{background:var(--card)}
+.brl{display:inline-block;margin:-6px 0 10px;font-size:.82em;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1px 12px}
+.cc{display:flex;gap:10px;align-items:baseline;margin-top:6px}
+.cc .ct{font-size:.75em;font-weight:700;color:var(--rose);white-space:nowrap;min-width:3em}
+.cc code{position:relative;flex:1;min-width:0;background:var(--code);padding:5px 64px 5px 12px;border-radius:6px;font-size:.88em;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.cc code i{color:var(--rose);font-style:normal;margin-right:6px;user-select:none}
+.cp{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:inherit;font-size:11px;border:1px solid var(--line);background:#fff;border-radius:4px;padding:1px 6px;cursor:pointer;color:var(--sub)}
+.cp.ok{background:var(--rose);color:#fff;border-color:var(--rose)}
+.tailc{margin:0 0 0 44px}
+/* screenshots */
+.shotw{display:flex;gap:28px;align-items:flex-start}
+.simg{position:relative;flex:0 0 62%}
+.simg img{display:block;width:100%;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--rose);color:#fff;font-size:15px;font-weight:700;line-height:24px;text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.sleg{flex:1;min-width:0}.sleg ol{list-style:none;padding:0;margin:0}
+.sleg li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:.95em;line-height:1.6}
+.pnum{flex:none;width:24px;height:24px;border-radius:50%;background:var(--rose);color:#fff;font-size:13px;font-weight:700;line-height:24px;text-align:center;margin-top:2px}
+.snote{font-size:.85em;color:var(--sub);margin:6px 0 0}
+/* caution */
+.warn{background:#FBEFEF;border:1px solid #E7C4C4;border-left:5px solid var(--warn);border-radius:8px;padding:10px 16px;margin:10px 0 14px}
+.warn>b{display:block;color:var(--warn)}
+.warn ul{margin:4px 0 0;padding-left:1.4em}
+.ccard{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 16px;background:var(--card)}
+.ccard h3 code{font-size:1em;background:none;padding:0}
+.what{margin:0 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cgrid>div{background:#fff;border-radius:8px;padding:10px 14px;font-size:.92em;border:1px solid var(--line)}
+.cgrid b{display:block;margin-bottom:2px}
+.cgrid ul{margin:0;padding-left:1.2em}
+.risk{border-top:4px solid #C98A3B!important}.risk b{color:#9A6420}
+.dont{border-top:4px solid var(--warn)!important}.dont b{color:var(--warn)}
+.safe{border-top:4px solid #6E8B6A!important}.safe b{color:#4F6B4B}
+/* trouble cases */
+details.case{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:0 0 10px}
+details.case summary{cursor:pointer;padding:12px 18px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.case summary::before{content:'＋';color:var(--rose);font-weight:700}
+details.case[open] summary::before{content:'－'}
+details.case summary::-webkit-details-marker{display:none}
+.cbody{padding:0 20px 14px 46px}
+.sym{margin:0 0 4px}.vs{margin:8px 0 0;font-size:.95em}
+details.ans{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 18px;background:var(--card)}
+details.ans summary{cursor:pointer;font-weight:700;color:var(--rose);padding:10px 0}
+details.ans[open]{padding-bottom:14px}
+footer{text-align:center;padding:40px 0 0}
+/* responsive */
+@media (max-width:900px){
+ #side{transform:translateX(-100%);transition:transform .2s;width:280px}
+ body.nav #side{transform:none;box-shadow:0 0 30px rgba(0,0,0,.2)}
+ main{margin-left:0;padding:72px 14px}
+ .sec{padding:20px 18px}
+ .two,.shotw,.cols2,.map{flex-direction:column}.two .r,.simg{flex:auto;width:100%}
+ .three,.cgrid{grid-template-columns:1fr}
+ .brand{display:none}
+}
+@media print{.top,#side{display:none}main{margin:0;padding:0}.sec{break-inside:avoid}details>*{display:block}}
+.en{display:inline-block;min-width:2.4em;color:var(--rose);font-weight:700;font-size:.9em}
+.mt{margin:20px 0 10px}
+</style></head>
+<body>
+<div class="top"><button id="menu" aria-label="目次の開閉" title="目次の開閉">☰</button><a class="brand" href="#top">GitHub研修 ハンドブック</a>
+</div>
+<nav id="side"><ul class="toc"><li class="nch"><a class="nct" href="#ch-intro"><span>1</span>はじめに</a><ul><li><a href="#w1">なぜチーム開発にGitHubが必要なのか？</a></li><li><a href="#w2">こんな状況になったら困りませんか？</a></li><li><a href="#w3">アプリ開発に例えるとこんな感じです</a></li><li><a href="#w4">これらの原因</a></li><li><a href="#w5">Gitを使用すると…</a></li><li><a href="#g1">Gitとは</a></li><li><a href="#g2">① ファイルのバージョン管理</a></li><li><a href="#g4">② コマンドひとつで過去のバージョンに戻す</a></li><li><a href="#g5">② コミットとは</a></li><li><a href="#g6">② 以前のコミットの状態まで戻す</a></li><li><a href="#g7">② いつでもバージョンを戻すことが可能</a></li><li><a href="#g8">③ チームでの共同開発を効率化できる</a></li></ul></li><li class="nch"><a class="nct" href="#ch-concept"><span>2</span>概念</a><ul><li><a href="#c1">GitとGitHubの違い</a></li><li><a href="#c2">コミットの流れ</a></li><li><a href="#c3">コミットは変更のスナップショット</a></li><li><a href="#c4">ブランチとは作業の分かれ道</a></li><li><a href="#c5">ブランチとは</a></li><li><a href="#c7">ローカルとリモート</a></li><li><a href="#c8">Gitに向くファイル／向かないファイル</a></li><li><a href="#c9">秘密情報や個人情報を載せない</a></li><li><a href="#col_a">読み物｜コミットIDとHEAD</a></li></ul></li><li class="nch"><a class="nct" href="#ch-setup"><span>3</span>セットアップ</a><ul><li><a href="#s1">git config --list</a></li><li><a href="#s2">git config（作者情報・既定ブランチ）</a></li><li><a href="#s2b">git config（エディタ・初回push）</a></li><li><a href="#au1">GitHubの認証｜HTTPSとSSH</a></li><li><a href="#au3">SSHキー</a></li><li><a href="#sk0">SSH認証のしくみ</a></li><li><a href="#sk1">ssh-keygen（鍵の作成）</a></li><li><a href="#sk2">ssh-add（鍵の登録）</a></li><li><a href="#sk3">公開鍵のGitHubへの登録</a></li><li><a href="#sk4">ssh -T（接続確認）</a></li><li><a href="#s3">git clone</a></li><li><a href="#sk5">git remote set-url（接続先をSSHに）</a></li><li><a href="#s3n">端末ごとの注意</a></li><li><a href="#col_b">読み物｜Gitの設定は3段階</a></li></ul></li><li class="nch"><a class="nct" href="#ch-local"><span>4</span>ローカルの基本操作</a><ul><li><a href="#theme">チーム紹介サイトを作る</a></li><li><a href="#tpl">雛形 members/_template.html</a></li><li><a href="#ext">拡張機能｜Git Graph と Live Preview（任意）</a></li><li><a href="#pre">git switch -c（ブランチの作成）</a></li><li><a href="#e1"><span class="en">1-1</span>git status</a></li><li><a href="#e2"><span class="en">1-2</span>git add / git commit</a></li><li><a href="#e3"><span class="en">1-3</span>git log</a></li><li><a href="#e4"><span class="en">1-4</span>git diff</a></li><li><a href="#e5"><span class="en">1-5</span>git restore</a></li><li><a href="#e6"><span class="en">1-6</span>git branch / git switch</a></li><li><a href="#e7"><span class="en">1-7</span>git merge（Fast-forward）</a></li><li><a href="#e8"><span class="en">1-8</span>git merge（分岐した変更の統合）</a></li></ul></li><li class="nch"><a class="nct" href="#ch-remote"><span>5</span>リモートと Pull Request</a><ul><li><a href="#r1">push / fetch / pull</a></li><li><a href="#r2"><span class="en">2-1</span>git push</a></li><li><a href="#r3"><span class="en">2-2</span>Pull Request の作成</a></li><li><a href="#ps1">Pull Request の作成画面</a></li><li><a href="#ps3">Pull Request の画面と Reviewers ・ Assignees</a></li><li><a href="#ps2">Pull Request の一覧</a></li><li><a href="#r4"><span class="en">2-3</span>Pull Request のレビュー</a></li><li><a href="#ps4">Files changed（差分の画面）</a></li><li><a href="#ps5">レビューの表示</a></li><li><a href="#r5"><span class="en">2-4</span>Pull Request のマージ</a></li><li><a href="#ps6">マージ後の表示</a></li><li><a href="#r6"><span class="en">2-5</span>git fetch / git pull</a></li><li><a href="#r7"><span class="en">2-6</span>git stash</a></li><li><a href="#cf1">コンフリクトとは</a></li><li><a href="#cf2"><span class="en">2-7</span>コンフリクトの解消（pullで発生）</a></li><li><a href="#cf3"><span class="en">2-8</span>コンフリクトの解消（Pull Requestで発生）</a></li></ul></li><li class="nch"><a class="nct" href="#ch-through"><span>6</span>通し演習</a><ul><li><a href="#t2">Issue（作業依頼）</a></li><li><a href="#t3"><span class="en">3-1</span>Issue から Pull Request まで</a></li><li><a href="#t4">レビューとコンフリクト</a></li><li><a href="#t6"><span class="en">3-2</span>Release と gift/handbook</a></li><li><a href="#f1">研修で使った機能</a></li><li><a href="#f2">その他の便利な機能</a></li><li><a href="#f3">管理・自動化の機能</a></li><li><a href="#gift">resources/ フォルダ</a></li></ul></li><li class="nch"><a class="nct" href="#ch-caution"><span>7</span>注意が必要な操作</a><ul><li><a href="#cx-intro">この章で扱う操作について</a></li><li><a href="#cx-a">取り消し・書き換えのコマンド</a></li><li><a href="#cx-b">変更・ファイルを消すコマンド</a></li><li><a href="#cx-ex1"><span class="en">4-1</span>git revert（自分のブランチで試す）</a></li><li><a href="#cx-ex2"><span class="en">4-2</span>main に入った誤りを revert で戻す</a></li></ul></li><li class="nch"><a class="nct" href="#ch-trouble"><span>8</span>困ったときの手順書</a><ul><li><a href="#trb-intro">まず確認すること</a></li><li><a href="#trb-abort">途中でやめたい（abort）</a></li><li><a href="#trb-commit">コミットを直したい</a></li><li><a href="#trb-branch">ブランチを間違えた</a></li><li><a href="#trb-remote">pull・push・Pull Request</a></li><li><a href="#trb-check">状態が分からない</a></li></ul></li><li class="nch"><a class="nct" href="#ch-ref"><span>9</span>早見表・コラム</a><ul><li><a href="#cs1">ローカルで使う</a></li><li><a href="#cs2">リモートで使う</a></li><li><a href="#col1">実務事例：仕様書・設計書をMarkdownで管理する</a></li><li><a href="#col2">コミットメッセージの書き方</a></li><li><a href="#col3">.gitignore：載せないファイルを指定する</a></li><li><a href="#col4">上級者向け：知っておくと便利なコマンド</a></li></ul></li><li class="nch"><a class="nct" href="#ch-book"><span>10</span>巻末付録 Git図鑑</a><ul><li><a href="#bk0">この付録の使い方</a></li><li><a href="#bk1">図鑑① status / log のオプション</a></li><li><a href="#bk2">図鑑② log の絞り込み</a></li><li><a href="#bk3">図鑑③ diff / show のオプション</a></li><li><a href="#bk4">図鑑④ add / commit のオプション</a></li><li><a href="#bk5">図鑑⑤ restore / switch / branch のオプション</a></li><li><a href="#bk6">図鑑⑥ reset の3つのモード</a></li><li><a href="#bk7">図鑑⑦ stash のオプション</a></li><li><a href="#bk8">図鑑⑧ merge / rebase / cherry-pick</a></li><li><a href="#bk9">図鑑⑨ remote / fetch / pull / push のオプション</a></li><li><a href="#bk10">図鑑⑩ 調べる・印をつけるコマンド</a></li><li><a href="#bk11">図鑑⑪ config と エイリアス</a></li><li><a href="#bk12">図鑑⑫ .gitignore の書き方</a></li><li><a href="#bk13">図鑑⑬ コミットの指し方</a></li><li><a href="#bk14">図鑑⑭ こんなときは　逆引き</a></li></ul></li></ul></nav>
+<main id="main"><section class="hero" id="top"><p class="tag">社内GitHub研修</p><h1>GitHub研修 ハンドブック</h1>
+<p class="lead2">研修当日の手順と、研修後に見返すための資料です。左の目次から章に移動できます。目次は左上の ☰ で開閉できます。コマンドは右端のボタンでコピーできます。</p>
+<div class="hgrid"><a class="hc" href="#ch-intro"><span>第1章</span><b>はじめに</b><small>Git と GitHub を使う理由</small></a><a class="hc" href="#ch-concept"><span>第2章</span><b>概念</b><small>コミット・ブランチ・リモート</small></a><a class="hc" href="#ch-setup"><span>第3章</span><b>セットアップ</b><small>設定・認証・SSH・clone</small></a><a class="hc" href="#ch-local"><span>第4章</span><b>ローカルの基本操作</b><small>演習 1：手元で完結するコマンド</small></a><a class="hc" href="#ch-remote"><span>第5章</span><b>リモートと Pull Request</b><small>演習 2：push・PR・pull・stash・コンフリクト</small></a><a class="hc" href="#ch-through"><span>第6章</span><b>通し演習</b><small>演習 3：Issue から Release まで</small></a><a class="hc" href="#ch-caution"><span>第7章</span><b>注意が必要な操作</b><small>普段は使わないコマンドのリスクと、使ってはいけない場面</small></a><a class="hc" href="#ch-trouble"><span>第8章</span><b>困ったときの手順書</b><small>ケース別の対処</small></a><a class="hc" href="#ch-ref"><span>第9章</span><b>早見表・コラム</b><small>コマンド早見表と読み物</small></a><a class="hc" href="#ch-book"><span>第10章</span><b>巻末付録 Git図鑑</b><small>オプションと逆引き</small></a></div></section>
+<header class="chap" id="ch-intro"><p class="cn">第1章</p><h1>はじめに</h1><p class="cs">Git と GitHub を使う理由</p></header>
+<section class="sec" id="w1">
+<p class="tag">はじめに</p><h2>なぜチーム開発にGitHubが必要なのか？</h2><div class="two"><div class="l"><p class="body">アプリ開発をケーキ屋さんに例えてみましょう。<br>アプリの機能1つずつがケーキだと仮定してください。</p><ul class="bul"><li>ショートケーキを作る人</li><li>チョコケーキを作る人</li><li>ケーキを売る人</li><li>売られているケーキ</li><li>ケーキを買う人</li></ul><p class="body">色々な要素がありますね。</p></div><div class="r"><img src="img/cake_shop.png" ></div></div>
+
+
+</section>
+<section class="sec" id="w2">
+<p class="tag">はじめに</p><h2>こんな状況になったら困りませんか？</h2><div class="two"><div class="l"><ul class="pts"><li>ショートケーキを作っている間、他のケーキは作れません</li><li>売り場が整理されていないので、複数のケーキがぐちゃぐちゃに置いてある…</li><li>ショートケーキに苺を乗せ忘れたので、一から作り直しです</li></ul></div><div class="r"><img src="img/cake_messy.png" ></div></div>
+
+
+</section>
+<section class="sec" id="w3">
+<p class="tag">はじめに</p><h2>アプリ開発に例えるとこんな感じです</h2><div class="map"><div class="a">ショートケーキを作っている間、他のケーキは作れません</div><div class="ar">→</div><div class="z">アカウント登録機能を作っている間、メッセージ送信機能は作れません</div></div><div class="map"><div class="a">売り場が整理されておらず、ぐちゃぐちゃ</div><div class="ar">→</div><div class="z">コードが整理されておらず、何がどこにあるかわからない</div></div><div class="map"><div class="a">苺を乗せ忘れたので、一から作り直し</div><div class="ar">→</div><div class="z">小さなバグを見つけたので、アカウント登録機能は一からやり直し</div></div><p class="lead">相当困りますよね。</p>
+
+
+</section>
+<section class="sec" id="w4">
+<p class="tag">はじめに</p><h2>これらの原因</h2><ul class="pts"><li>作業が一つにまとまっていて並列に作業できない</li><li>状況が整理されていない</li><li>戻る手段がない</li></ul><p class="body">つまり<b>変更を分けて管理できていない</b>ということです。<br>これらを解決するために、今回はGitというバージョン管理システムを使用します。</p>
+
+
+</section>
+<section class="sec" id="w5">
+<p class="tag">はじめに</p><h2>Gitを使用すると…</h2><ul class="pts"><li>複数種類のケーキを同時に作ることができる</li><li>完成したケーキをきれいに並べることができる</li><li>ミスがあってもすぐに修正することができる</li></ul><p class="body">作業場所も変更記録もしっかりと管理されているので、安心して作業ができます。今回はGitの仕組みと、Gitを使用したツール「GitHub」について学習していきましょう。</p>
+
+
+</section>
+<section class="sec" id="g1">
+<p class="tag">はじめに</p><h2>Gitとは</h2><div class="ncard"><span class="nb">①</span><p>ファイルのバージョン管理ができる</p></div><div class="ncard"><span class="nb">②</span><p>コマンドひとつで過去のバージョンに戻すことができる</p></div><div class="ncard"><span class="nb">③</span><p>チームでの共同開発を効率化できる</p></div>
+
+
+</section>
+<section class="sec" id="g2">
+<p class="tag">はじめに</p><h2>① ファイルのバージョン管理</h2><p class="subt">こんな経験はありますか？</p><div class="two"><div class="l"><div class="code">1. 資料.pptx<br>2. 資料_最新.pptx<br>3. 資料_20260420.pptx<br>4. 資料_20260423_最新版.pptx<br>5. 資料_更新版.pptx<br>6. 資料_更新版のコピー.pptx<br>7. 資料_提出版.pptx<br>8. 【最新】資料_20260424.pptx</div></div><div class="r"><p class="body">仕事でこうなると泥沼です。</p><p class="body">必要なファイル探しに時間をとられた上に、結局まちがっていたなんてことも…。</p></div></div>
+
+
+
+<p class="subt">Gitを導入すると</p><div class="two"><div class="l"><p class="body">Gitを導入すると、</p><div class="code">1. 資料.pptx</div><p class="body">これだけですみます。早く、正確に開発を進めるためにGitは必要不可欠です。</p></div><div class="r"><div class="card2"><p>古いバージョンから新しいバージョンのファイルまで<b>一元的に管理</b>が可能になります。</p><p>修正のたびにファイルを増やす／見分けがつくようにファイル名を変える、は<b>必要なし！</b></p></div></div></div>
+
+
+</section>
+<section class="sec" id="g4">
+<p class="tag">はじめに</p><h2>② コマンドひとつで過去のバージョンに戻す</h2><div class="two"><div class="l"><ul class="pts"><li>追加機能を追加したら全く動かなくなっちゃった…</li><li>でもすぐに復旧しないといけない…どうしよう…</li></ul><p class="lead">こんなケースでもGitが活躍！</p></div><div class="r"><img src="img/cow.png" ></div></div>
+
+
+</section>
+<section class="sec" id="g5">
+<p class="tag">はじめに</p><h2>② コミットとは</h2><p class="subt">セーブデータのようなもの</p><div class="two"><div class="l"><p class="body">gitは<b>コミット</b>と呼ばれる単位でバージョンを管理します。身近な例で言うとセーブデータのようなものです。</p><ul class="pts"><li>きのこを倒した！</li><li>炎の装備を手に入れた！</li><li>レベルが上がった！</li></ul></div><div class="r"><img src="img/stage.png" ></div></div>
+
+
+</section>
+<section class="sec" id="g6">
+<p class="tag">はじめに</p><h2>② 以前のコミットの状態まで戻す</h2><div class="two"><div class="l"><p class="body">「以前のコミットの状態まで戻す」役割のコマンドを実行することで、過去のバージョンに復旧できます。</p><p class="cap">コミット例</p><ul class="pts"><li>新規登録機能の作成</li><li>入力機能のバグ修正</li><li>アイコン画像の差し替え</li></ul></div><div class="r"><img src="img/mario.png" ></div></div>
+
+
+</section>
+<section class="sec" id="g7">
+<p class="tag">はじめに</p><h2>② いつでもバージョンを戻すことが可能</h2><div class="center"><img src="img/versions.png" ></div>
+
+
+</section>
+<section class="sec" id="g8">
+<p class="tag">はじめに</p><h2>③ チームでの共同開発を効率化できる</h2><div class="two"><div class="l"><p class="body">Gitには、ネットワークを経由して複数人でファイルや変更履歴を共有する機能もあります。</p><p class="body">共有ストレージ上のファイルを共同で編集すると、他人の編集を上書きしてしまうなどのトラブルが起きる可能性があります。</p><p class="body">Gitを使うことで、次のような機能が使用できます。</p></div><div class="r"><img src="img/chicks.png" ></div></div>
+
+
+
+<ul class="pts"><li>リモートにあるファイルや変更履歴を、自分のパソコンに取り込む（コピーする）</li><li>他の人の行った修正を、手元のファイルに反映させる</li><li>用途を分けて、変更履歴を自由に枝分かれさせたり（ブランチを切る）、統合したり（マージする）できる</li></ul><p class="lead">これらを活用することで、共同作業がスムーズになります。</p>
+
+
+</section>
+<header class="chap" id="ch-concept"><p class="cn">第2章</p><h1>概念</h1><p class="cs">コミット・ブランチ・リモート</p></header>
+<section class="sec" id="c1">
+<p class="tag">概念</p><h2>GitとGitHubの違い</h2><p class="subt">Gitは履歴を記録する道具。GitHubはチームで共有し、相談する場所。</p><div class="crow"><b>Git</b><p>PC上のファイルの変更を、コミットという単位で記録する。ネット接続なしでも履歴を作れる。</p></div><div class="crow"><b>GitHub</b><p>Gitリポジトリをインターネット上で共有し、Pull RequestやIssueで共同作業するサービス。</p></div><div class="crow"><b>ローカルの範囲</b><p>cloneで手元に用意した後は、変更をローカルで記録する。</p></div>
+
+
+</section>
+<section class="sec" id="c2">
+<p class="tag">概念</p><h2>コミットの流れ</h2><p class="subt">編集しただけでは記録されない</p><div class="two"><div class="l"><img src="img/flow3.png" ></div><div class="r mas"><img src="img/m1.png" ><img src="img/m2.png" ><img src="img/m3.png" ></div></div><div class="three"><div><b>作業フォルダ</b>いま編集しているファイル。変更前と後を見比べる。（自主練）</div><div><b>ステージ</b>次のコミットに含める変更を選ぶ場所。（リハーサル）</div><div><b>リポジトリ</b>コミットの履歴を保存する場所。手元にもある。（本番）</div></div>
+
+
+</section>
+<section class="sec" id="c3">
+<p class="tag">概念</p><h2>コミットは変更のスナップショット</h2><p class="subt">いつ・誰が・なぜ変更したかをたどれる</p><div class="crow"><b>何を</b><p>その時点のファイルの状態と、前のコミットからの差分を記録する。</p></div><div class="crow"><b>誰が・いつ</b><p>Gitのuser.name / user.email と記録日時がコミットに含まれる。</p></div><div class="crow"><b>なぜ</b><p>コミットメッセージに「変更の目的」を短く書く。変更内容だけでなく理由も残す。</p></div><p class="lead">★ 1コミット1目的！</p>
+
+
+</section>
+<section class="sec" id="c4">
+<p class="tag">概念</p><h2>ブランチとは作業の分かれ道</h2><div class="two"><div class="l"><img src="img/branch.png" ></div><div class="r"><p class="body">この枝分かれ1つ1つを、<b>ブランチ</b>と呼びます。</p></div></div>
+
+
+</section>
+<section class="sec" id="c5">
+<p class="tag">概念</p><h2>ブランチとは</h2><p class="subt">Git graph（下から上へ時系列順に読みます）</p><div class="two"><div class="l"><img src="img/graph1.png" ></div><div class="r"><div class="card2"><p><b>Git graph</b>：コミット（変更履歴）の流れと分岐（ブランチ）を線と点で表したもの。「いつ・どこで・どう分かれて・どう合流したか」が一目で分かる。</p></div><ol class="flowlist"><li>feature2ブランチで作業</li><li>feature2には feature1 の内容が反映されている</li><li>mainからfeature2ブランチを切る</li><li>feature1をmainにマージ</li><li>コミットすると点が打たれる</li><li>feature1ブランチで作業</li><li>mainからfeature1ブランチを切る</li></ol></div></div>
+
+
+
+<p class="subt">mainを安定した基準として保ち、練習や変更は短い作業ブランチで行う</p><div class="crow"><b>mainを守る</b><p>共有の基準となるブランチ。直接コミットせず、レビュー後に変更を取り込む。</p></div><div class="crow"><b>作業ブランチ</b><p>1つの目的ごとに作成し、作業が終わったら統合して片付ける。</p></div><div class="crow"><b>ブランチ戦略</b><p>チームの規模や内容によって様々。今回は触れないが、実務では調べて検討すると良い。</p></div>
+
+
+</section>
+<section class="sec" id="c7">
+<p class="tag">概念</p><h2>ローカルとリモート</h2><div class="two"><div class="l"><img src="img/remote.png" ></div><div class="r"><div class="card2"><p><b>origin</b><br>GitHub上の接続先につけた短い名前。clone時に通常この名前が付く。</p></div><div class="card2"><p><b>origin/main</b><br>originのmainを、最後にfetch（取得）した時点で表すリモート追跡ブランチ。</p></div></div></div>
+
+
+</section>
+<section class="sec" id="c8">
+<p class="tag">概念</p><h2>Gitに向くファイル／向かないファイル</h2><div class="cols2"><div class="card2"><h3>向いている</h3><p>HTML、Markdown、ソースコード、設定ファイルなど。テキストの差分と履歴を確認したいファイル。行ごとの差分を読める。</p></div><div class="card2"><h3>扱いに注意</h3><p>大きな動画・画像・生成物・一時ファイル。バイナリは差分が読みにくく、容量も増えやすい。</p></div></div>
+
+
+</section>
+<section class="sec" id="c9">
+<p class="tag">概念</p><h2>秘密情報や個人情報を載せない</h2><p class="subt">Gitの履歴は残る</p><div class="crow"><b>載せない</b><p>パスワード、アクセストークン、秘密鍵、実在の電話番号や個人情報。公開範囲にかかわらず、最初からコミットしない。</p></div><div class="crow"><b>.gitignore</b><p>秘密ファイルや生成物を誤って追加しないための設定。追跡済みファイルを自動で外す機能ではない。</p></div><div class="crow"><b>誤って記録したら</b><p>push 前なら、コミットを取り消して .gitignore に入れる。push 済みの認証情報は漏えい扱いとし、すぐに無効化・再発行して、社内手順に従って相談する。履歴を書き換えるだけで安全に消えたとは考えない。</p></div>
+
+
+</section>
+<section class="sec" id="col_a">
+<p class="tag">コラム</p><h2>読み物｜コミットIDとHEAD</h2><div class="crow"><b>コミットID</b><p>コミットごとに付く40文字の英数字（ハッシュ）。画面では先頭7文字で表示されることが多い。内容が1文字でも違えば別のIDになる。</p></div><div class="crow"><b>HEAD</b><p>「いま自分が見ているコミット」を指す印。ブランチを切り替えると、HEADも移る。</p></div><div class="crow"><b>.git フォルダ</b><p>リポジトリの履歴がすべて入っている隠しフォルダ。消すと履歴も消えるので、触らない。</p></div>
+
+
+</section>
+<header class="chap" id="ch-setup"><p class="cn">第3章</p><h1>セットアップ</h1><p class="cs">設定・認証・SSH・clone</p></header>
+<section class="sec" id="s1"><div class="row"><div class="left"><p class="tag">セットアップ</p><h2>git config --list</h2><p class="purpose"><b>目的</b>　すでに設定できている項目を確認し、不要な上書きを避ける。</p><p class="purpose"><b>使う場面</b>　新しいPCで初めて使う前や、コミットの作者名が意図と違うと感じたとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>VS Codeの統合ターミナルを開く</p><p class="hint">上のメニュー「ターミナル」→「新しいターミナル」</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>global設定の一覧を見る</p><p class="hint">設定済みの値が正しい人は、そのままでよい。</p><div class="cc"><code><i>$</i> git config --global --list</code></div></div></div></div><div class="res"><b>結果</b>　user.name / user.email / init.defaultBranch などが表示される。未設定の項目は一覧に出ない。</div><div class="plus"><b>＋α</b>　<code>git config --global --edit</code> で設定ファイルを直接編集できる</div></div></div>
+
+</section>
+<section class="sec" id="s2"><div class="row"><div class="left"><p class="tag">セットアップ</p><h2>git config（作者情報・既定ブランチ）</h2><p class="purpose"><b>目的</b>　不足・誤りがある項目だけを設定する。</p><p class="purpose"><b>使う場面</b>　初めて使うPCで作者名・メールを登録するとき。会社のメールアドレスに揃えたいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>表示名とGitHub登録メールを確認してから実行する</p><p class="hint">赤字の部分を実際の値に置き換える</p><div class="cc"><code><i>$</i> git config --global user.name "表示名"</code></div><div class="cc"><code><i>$</i> git config --global user.email "登録メールアドレス"</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>init.defaultBranchは今後git initする時の名前</p><p class="hint">clone済みのmainは変わらない</p><div class="cc"><code><i>$</i> git config --global init.defaultBranch main</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>最後に一覧で確認する</p><div class="cc"><code><i>$</i> git config --global --list</code></div></div></div></div><div class="res"><b>結果</b>　必要な設定だけ更新し、一覧で確認。user.name / emailはコミットの作者情報で、GitHubへのログイン情報ではない。</div><div class="plus"><b>＋α</b>　SSH鍵を登録すると、パスワードなしで接続できる（このあとのSSH設定で行う）</div></div></div>
+
+</section>
+<section class="sec" id="s2b"><div class="row"><div class="left"><p class="tag">セットアップ</p><h2>git config（エディタ・初回push）</h2><p class="purpose"><b>目的</b>　Gitがメッセージ入力を求めた時にVS Codeを開き、後日の初回pushを簡単にする。</p><p class="purpose"><b>使う場面</b>　コミットメッセージの入力で、意図しないエディタ（vim）が開いて困ったとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>code コマンドが使える場合に、GitのエディタをVS Codeにする</p><p class="hint">--wait により、保存して閉じるまでGitが待つ</p><div class="cc"><code><i>$</i> git config --global core.editor "code --wait"</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>push.autoSetupRemote を設定する</p><p class="hint">後日のpushで、接続先の指定を省ける</p><div class="cc"><code><i>$</i> git config --global push.autoSetupRemote true</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>一覧で確認する</p><div class="cc"><code><i>$</i> git config --global --list</code></div></div></div></div><div class="res"><b>結果</b>　core.editor と push.autoSetupRemote の値が一覧に表示される。</div></div></div>
+
+</section>
+<section class="sec" id="au1">
+<p class="tag">セットアップ</p><h2>GitHubの認証｜HTTPSとSSH</h2><div class="cols2"><div class="card2"><h3>HTTPS</h3><p>社内ネットワークで通りやすく、初回設定が比較的簡単。トークンの発行や有効期限の管理が必要。環境によっては認証情報の再入力が発生する。</p></div><div class="card2"><h3>SSH（今回使う方法）</h3><p>公開鍵をGitHubに登録し、秘密鍵はPC内に保持する。一度設定すればパスワード等の入力が不要。鍵・agentの準備が必要。</p></div></div>
+
+
+</section>
+<section class="sec" id="au3">
+<p class="tag">セットアップ</p><h2>SSHキー</h2><p class="body">GitHubへの接続は、SSHキーで認証する方法を使います。このあと、鍵の作成から接続確認までを行います。</p>
+
+
+</section>
+<section class="sec" id="sk0">
+<p class="tag">SSH設定</p><h2>SSH認証のしくみ</h2><div class="crow"><b>秘密鍵</b><p>自分のPCに保管する鍵。誰にも渡さない。メール・チャット・リポジトリに載せない。</p></div><div class="crow"><b>公開鍵</b><p>GitHubに登録する鍵。登録しても、秘密鍵は推測できない。ファイル名は .pub で終わる。</p></div><div class="crow"><b>パスフレーズ</b><p>秘密鍵を使うときの合言葉。PCを紛失したときの備えになるので、設定を推奨。</p></div><p class="note">会社のPC・ネットワークでSSH（22番ポート）が使えるかは、社内のルールに従って確認してください。</p>
+
+
+</section>
+<section class="sec" id="sk1"><div class="row"><div class="left"><p class="tag">SSH設定 1</p><h2>ssh-keygen（鍵の作成）</h2><p class="purpose"><b>目的</b>　秘密鍵と公開鍵のペアを作成する。</p><p class="purpose"><b>使う場面</b>　パスワードの入力なしでGitHubに接続したいとき。HTTPSのトークン管理を避けたいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>VS Codeの統合ターミナルを開く</p><p class="hint">上のメニュー「ターミナル」→「新しいターミナル」</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>鍵を作成するコマンドを実行する</p><p class="hint">メールアドレスはGitHubに登録したもの</p><div class="cc"><code><i>$</i> ssh-keygen -t ed25519 -C "登録メールアドレス"</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>保存先を聞かれたら、そのまま Enter</p><p class="hint">~/.ssh/id_ed25519 に保存される</p></div></div><div class="step"><span class="n">4</span><div class="b"><p>パスフレーズを入力する（2回）</p><p class="hint">入力しても画面には表示されない。空欄でも作成はできる</p></div></div><div class="step"><span class="n">5</span><div class="b"><p>作成されたファイルを確認する</p><p class="hint">id_ed25519（秘密鍵）と id_ed25519.pub（公開鍵）</p><div class="cc"><span class="ct">Mac</span><code><i>$</i> ls ~/.ssh</code></div><div class="cc"><span class="ct">Win</span><code><i>$</i> dir $env:USERPROFILE\.ssh</code></div></div></div></div><div class="res"><b>結果</b>　.ssh フォルダに id_ed25519 と id_ed25519.pub の2つができる。</div></div></div>
+
+</section>
+<section class="sec" id="sk2"><div class="row"><div class="left"><p class="tag">SSH設定 2</p><h2>ssh-add（鍵の登録）</h2><p class="purpose"><b>目的</b>　作成した鍵を ssh-agent に登録し、使えるようにする。</p><p class="purpose"><b>使う場面</b>　作成した鍵を、ターミナルを開き直しても使えるようにしたいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>Mac：ssh-agent を起動し、鍵を登録する</p><p class="hint">パスフレーズを入力する</p><div class="cc"><code><i>$</i> eval "$(ssh-agent -s)"</code></div><div class="cc"><span class="ct">Mac</span><code><i>$</i> ssh-add --apple-use-keychain ~/.ssh/id_ed25519</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>Windows：ssh-agent を起動する</p><p class="hint">「管理者として実行」したPowerShellで行う</p><div class="cc"><span class="ct">Win</span><code><i>$</i> Get-Service ssh-agent | Set-Service -StartupType Manual</code></div><div class="cc"><span class="ct">Win</span><code><i>$</i> Start-Service ssh-agent</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>Windows：鍵を登録する</p><p class="hint">通常のPowerShellで行う</p><div class="cc"><span class="ct">Win</span><code><i>$</i> ssh-add $env:USERPROFILE\.ssh\id_ed25519</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>登録された鍵を確認する</p><p class="hint">鍵の指紋（SHA256:…）が表示される</p><div class="cc"><code><i>$</i> ssh-add -l</code></div></div></div></div><div class="res"><b>結果</b>　ssh-add -l に、作成した鍵が表示される。</div></div></div>
+
+</section>
+<section class="sec" id="sk3"><div class="row"><div class="left"><p class="tag">SSH設定 3</p><h2>公開鍵のGitHubへの登録</h2><p class="purpose"><b>目的</b>　公開鍵をGitHubアカウントに登録する。</p><p class="purpose"><b>使う場面</b>　作成した鍵を、自分のGitHubアカウントに紐づけたいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>公開鍵（.pub）の内容をクリップボードにコピーする</p><p class="hint">秘密鍵（.pubが付かない方）はコピーしない</p><div class="cc"><span class="ct">Mac</span><code><i>$</i> pbcopy < ~/.ssh/id_ed25519.pub</code></div><div class="cc"><span class="ct">Win</span><code><i>$</i> Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub | Set-Clipboard</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>GitHub右上のアイコン →「Settings」を開く</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>左メニューの「SSH and GPG keys」→「New SSH key」</p></div></div><div class="step"><span class="n">4</span><div class="b"><p>Title に、PCが分かる名前を入力する</p><p class="hint">例：会社のMac</p></div></div><div class="step"><span class="n">5</span><div class="b"><p>Key type は「Authentication Key」を選び、Key 欄に貼り付ける</p></div></div><div class="step"><span class="n">6</span><div class="b"><p>「Add SSH key」をクリックする</p><p class="hint">パスワードの確認が出たら、自分で入力する</p></div></div></div><div class="res"><b>結果</b>　SSH keys の一覧に、登録した鍵が表示される。</div></div></div>
+
+</section>
+<section class="sec" id="sk4"><div class="row"><div class="left"><p class="tag">SSH設定 4</p><h2>ssh -T（接続確認）</h2><p class="purpose"><b>目的</b>　SSHでGitHubに接続できることを確認する。</p><p class="purpose"><b>使う場面</b>　SSHで正しくGitHubに接続できているか確認したいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>接続確認のコマンドを実行する</p><div class="cc"><code><i>$</i> ssh -T git@github.com</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>初回は「接続を続けますか？」と聞かれたら yes を入力する</p><p class="hint">表示された指紋が、GitHub公式のものと一致しているか確認する</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>成功のメッセージを確認する</p><p class="hint">「Hi ユーザー名! You've successfully authenticated」</p></div></div></div><div class="res"><b>結果</b>　「successfully authenticated」と表示される。「Permission denied」と出た場合は、公開鍵の登録と ssh-add を見直す。</div></div></div>
+
+</section>
+<section class="sec" id="s3"><div class="row"><div class="left"><p class="tag">セットアップ</p><h2>git clone</h2><p class="brl">ブランチ：main（clone直後）</p><p class="purpose"><b>目的</b>　GitHub上の研修リポジトリをPCにコピーして、VS Codeで開く。</p><p class="purpose"><b>使う場面</b>　新しい案件や研修で、GitHub上の既存リポジトリを自分のPCに取得して作業を始めるとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>VS Codeを起動し、「リポジトリのクローン」をクリック</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>URLを入力して Enter</p><p class="hint">git@github.com:&lt;owner&gt;/github-practice.git</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>保存先のフォルダを選んで「リポジトリの選択」</p></div></div><div class="step"><span class="n">4</span><div class="b"><p>「開きますか？」と出たら「開く」</p><p class="hint">初回は「接続を続けますか？」と聞かれるので yes。パスフレーズを聞かれたら入力する</p><div class="cc"><code><i>$</i> git clone git@github.com:&lt;owner&gt;/github-practice.git</code></div><div class="cc"><code><i>$</i> cd github-practice</code></div><div class="cc"><code><i>$</i> code .</code></div></div></div><div class="step"><span class="n">5</span><div class="b"><p>エクスプローラーに index.html と members が見える</p></div></div></div><div class="res"><b>結果</b>　github-practice フォルダが VS Code で開く。ソース管理にブランチ main が表示される。</div><div class="plus"><b>＋α</b>　<code>git clone &lt;URL&gt; &lt;フォルダ名&gt;</code> でフォルダ名を指定できる</div></div></div>
+
+</section>
+<section class="sec" id="sk5"><div class="row"><div class="left"><p class="tag">SSH設定 5</p><h2>git remote set-url（接続先をSSHに）</h2><p class="purpose"><b>目的</b>　HTTPSでcloneしたリポジトリの接続先を、SSHに切り替える。</p><p class="purpose"><b>使う場面</b>　HTTPSでcloneしたリポジトリを、SSHでの接続に切り替えたいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>現在の接続先を確認する</p><p class="hint">https:// で始まっていればHTTPS</p><div class="cc"><code><i>$</i> git remote -v</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>接続先をSSHのURLに変更する</p><p class="hint">URLは、GitHubの「Code」→「SSH」のタブでコピーできる</p><div class="cc"><code><i>$</i> git remote set-url origin git@github.com:&lt;owner&gt;/github-practice.git</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>もう一度確認する</p><p class="hint">git@github.com: で始まっていればSSH</p><div class="cc"><code><i>$</i> git remote -v</code></div></div></div><div class="tailc"><div class="cc"><span class="ct">新規clone</span><code><i>$</i> git clone git@github.com:&lt;owner&gt;/github-practice.git</code></div></div></div><div class="res"><b>結果</b>　origin のURLが git@github.com:… になり、push / pull がパスワードなしでできる。</div></div></div>
+
+</section>
+<section class="sec" id="s3n">
+<p class="tag">セットアップ</p><h2>端末ごとの注意</h2><div class="cols2"><div class="card2"><h3>Mac</h3><p>最初のgit実行でCommand Line Developer Toolsの案内が出たら、社内ルールに従って対応する。</p></div><div class="card2"><h3>Windows</h3><p>Gitを入れた後は、開いていたターミナルとVS Codeを再起動する。</p></div></div><p class="note">CLIが使えない場合：VS Codeの「ファイル」→「フォルダーを開く」→ github-practice を選ぶ。</p>
+
+
+</section>
+<section class="sec" id="col_b">
+<p class="tag">コラム</p><h2>読み物｜Gitの設定は3段階</h2><div class="crow"><b>system</b><p>PC全体に効く設定。普段は触らない。</p></div><div class="crow"><b>global</b><p>自分のユーザー全体に効く設定。研修で設定したもの（--global）。</p></div><div class="crow"><b>local</b><p>そのリポジトリだけに効く設定。--local。globalより優先される。</p></div><p class="note">確認：git config --list --show-origin（どの設定ファイルの値かも表示）。</p>
+
+
+</section>
+<header class="chap" id="ch-local"><p class="cn">第4章</p><h1>ローカルの基本操作</h1><p class="cs">演習 1：手元で完結するコマンド</p></header>
+<section class="sec" id="theme">
+<p class="tag">題材</p><h2>チーム紹介サイトを作る</h2><div class="two"><div class="l"><p class="cap">リポジトリ github-practice</p><div class="code">github-practice/<br>├─ index.html　<span class="c">TOP</span><br>└─ members/<br>　　├─ _template.html　<span class="c">雛形</span><br>　　└─ &lt;名前&gt;.html　<span class="c">あなたのページ</span></div></div><div class="r"><ul class="pts"><li>全員が自己紹介ページを1枚ずつ作る</li><li>最後に1つのサイトにまとまる</li><li>ファイル名はローマ字（例：kano.html）</li><li>CSSは自由。書かなくてもよい</li></ul></div></div>
+
+
+</section>
+<section class="sec" id="tpl">
+<p class="tag">題材</p><h2>雛形 members/_template.html</h2><div class="code sm">&lt;!DOCTYPE html&gt;<br>&lt;html lang=&quot;ja&quot;&gt;<br>&lt;head&gt;<br>&nbsp;&nbsp;&lt;meta charset=&quot;UTF-8&quot;&gt;<br>&nbsp;&nbsp;&lt;title&gt;自己紹介：ここに名前を書く&lt;/title&gt;<br>&lt;/head&gt;<br>&lt;body&gt;<br>&nbsp;&nbsp;&lt;h1&gt;ここに名前を書く&lt;/h1&gt;<br>&nbsp;&nbsp;&lt;p&gt;ここに一言を書く&lt;/p&gt;<br>&nbsp;&nbsp;&lt;h2&gt;担当している仕事&lt;/h2&gt;<br>&nbsp;&nbsp;&lt;p&gt;ここに仕事の内容を書く&lt;/p&gt;<br>&nbsp;&nbsp;&lt;h2&gt;最近ハマっていること&lt;/h2&gt;<br>&nbsp;&nbsp;&lt;p&gt;ここに書く&lt;/p&gt;<br>&nbsp;&nbsp;&lt;h2&gt;この研修で知りたいこと&lt;/h2&gt;<br>&nbsp;&nbsp;&lt;p&gt;ここに書く&lt;/p&gt;<br>&nbsp;&nbsp;&lt;p&gt;&lt;a href=&quot;../index.html&quot;&gt;TOPへ戻る&lt;/a&gt;&lt;/p&gt;<br>&lt;/body&gt;<br>&lt;/html&gt;</div>
+
+
+</section>
+<section class="sec" id="ext">
+<p class="tag">演習</p><h2>拡張機能｜Git Graph と Live Preview（任意）</h2><div class="two"><div class="l"><ul class="pts"><li>Git Graph：コミットとブランチを図で見られる</li><li>Live Preview：HTMLをVS Code内でプレビューできる</li><li>入れられない端末では、ブラウザで開く方法で進める</li></ul><p class="note">拡張機能タブで名前を検索 →「インストール」。</p></div><div class="r"><img src="img/gitgraph_ext.png" ><div style="height:24px"></div><img src="img/livepreview_ext.png" ></div></div>
+
+
+</section>
+<section class="sec" id="pre"><div class="row"><div class="left"><p class="tag">演習の準備</p><h2>git switch -c（ブランチの作成）</h2><p class="brl">ブランチ：main → practice/&lt;名前&gt;</p><p class="purpose"><b>目的</b>　mainを変更せず、自分の作業ブランチでコミットを作る。</p><p class="purpose"><b>使う場面</b>　main を変更せずに、機能追加や修正の作業を始める前。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>画面左下のブランチ名「main」をクリック</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>「新しいブランチを作成」を選び、practice/&lt;名前&gt; を入力して Enter</p><p class="hint">&lt;名前&gt;は半角ローマ字。山括弧は貼らない</p><div class="cc"><code><i>$</i> git switch -c practice/&lt;名前&gt;</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>左下にpracticeブランチ名が表示されていることを確認</p><p class="hint">以降の演習は、このブランチを基準に進める</p></div></div><div class="tailc"><div class="cc"><span class="ct">確認</span><code><i>$</i> git status</code></div></div></div><div class="res"><b>結果</b>　現在のブランチが practice/&lt;名前&gt;。mainとorigin/mainは開始時点のまま。</div></div></div>
+
+</section>
+<section class="sec" id="e1"><div class="row"><div class="left"><p class="tag">演習 1-1</p><h2>git status</h2><p class="brl">ブランチ：practice/&lt;名前&gt;</p><p class="purpose"><b>目的</b>　自己紹介ページを作った直後の状態を確認する。</p><p class="purpose"><b>使う場面</b>　作業を始める前や、コミットの前に、どのファイルが変わっているかを確認したいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>エクスプローラーで members/_template.html を右クリック →「コピー」</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>members フォルダを右クリック →「貼り付け」</p><p class="hint">同じフォルダーに貼り付く</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>貼り付けたファイルを右クリック →「名前の変更」→ &lt;名前&gt;.html</p><p class="hint">半角ローマ字。例：kano.html</p></div></div><div class="step"><span class="n">4</span><div class="b"><p>左端の「ソース管理」を開く</p><p class="hint">新規ファイルに「U」が付く</p><div class="cc"><code><i>$</i> git status</code></div></div></div></div><div class="res"><b>結果</b>　Untracked files に members/&lt;名前&gt;.html が表示される。まだGitの履歴には入っていない。</div><div class="plus"><b>＋α</b>　<code>git status -s</code> で短く表示（?? は未追跡）</div></div></div>
+
+</section>
+<section class="sec" id="e2"><div class="row"><div class="left"><p class="tag">演習 1-2</p><h2>git add / git commit</h2><p class="brl">ブランチ：practice/&lt;名前&gt;</p><p class="purpose"><b>目的</b>　自己紹介ページを自分の名前に直し、最初の履歴を作る。</p><p class="purpose"><b>使う場面</b>　機能が1つ動いた、誤字の修正が済んだなど、区切りのよい作業を履歴に残したいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>エクスプローラーで members/&lt;名前&gt;.html を開く</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>「ここに名前を書く」を自分の名前に書き換えて保存</p><p class="hint">&lt;title&gt; の行と &lt;h1&gt; の行の2か所</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>ソース管理 → 自分のファイルの横の「＋」でステージ</p><div class="cc"><code><i>$</i> git add members/&lt;名前&gt;.html</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>メッセージ欄に「追加：&lt;名前&gt;の自己紹介」と入力 →「✓ コミット」</p><p class="hint">確認が出たら「はい」</p><div class="cc"><code><i>$</i> git commit -m "追加：&lt;名前&gt;の自己紹介"</code></div></div></div><div class="step"><span class="n">5</span><div class="b"><p>左下のブランチ名が practice/&lt;名前&gt; か確認する</p></div></div><div class="tailc"><div class="cc"><span class="ct">確認</span><code><i>$</i> git status</code></div></div></div><div class="res"><b>結果</b>　working tree clean。最新コミットに自己紹介ページが記録される。ローカルだけの記録で、GitHubにはまだ送られていない。</div><div class="plus"><b>＋α</b>　<code>git commit -am "…"</code> は、追跡済みファイルの add と commit をまとめて行う</div></div></div>
+
+</section>
+<section class="sec" id="e3"><div class="row"><div class="left"><p class="tag">演習 1-3</p><h2>git log</h2><p class="brl">ブランチ：practice/&lt;名前&gt;</p><p class="purpose"><b>目的</b>　今作ったコミットと、ブランチの分かれ方を確認する。</p><p class="purpose"><b>使う場面</b>　「いつ・誰が・なぜ変更したか」を調べたいとき。直前に何をコミットしたか確認したいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>ソース管理の「Graph（グラフ）」表示を開く</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>一番上の丸が、さっきのコミットか確認する</p><p class="hint">メッセージと HEAD -> practice/&lt;名前&gt; を見る</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>コミットをクリックして、変更内容を見る</p></div></div><div class="step"><span class="n">4</span><div class="b"><p>Graphが見当たらない場合は、内蔵ターミナルでコマンドを実行する</p><div class="cc"><code><i>$</i> git log --oneline --graph --decorate --all</code></div></div></div><div class="tailc"><div class="cc"><span class="ct">止まったら</span><code><i>$</i> q</code></div></div></div><div class="res"><b>結果</b>　先頭に自分のコミットと HEAD -> practice/&lt;名前&gt;。開始時点のorigin/mainはその下に残る。</div><div class="plus"><b>＋α</b>　<code>git log -p</code> で差分つき、<code>-5</code> で最新5件だけ表示</div></div></div>
+
+</section>
+<section class="sec" id="e4"><div class="row"><div class="left"><p class="tag">演習 1-4</p><h2>git diff</h2><p class="brl">ブランチ：practice/&lt;名前&gt;</p><p class="purpose"><b>目的</b>　コミット前に追加・削除された行を読む。</p><p class="purpose"><b>使う場面</b>　コミットの前に、デバッグ用の記述など意図しない変更が混ざっていないか確認したいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>members/&lt;名前&gt;.html を開く</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>「ここに一言を書く」を自分の一言に書き換えて保存</p><p class="hint">例：よろしくお願いします</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>ソース管理の変更ファイルをクリックして、差分を見る</p><p class="hint">左：変更前／右：変更後</p><div class="cc"><code><i>$</i> git diff</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>「＋」でステージし、もう一度ファイルをクリックして差分を見比べる</p><div class="cc"><code><i>$</i> git add members/&lt;名前&gt;.html</code></div><div class="cc"><code><i>$</i> git diff --staged</code></div></div></div><div class="step"><span class="n">5</span><div class="b"><p>メッセージ欄に「更新：一言を追加」→「✓ コミット」</p><div class="cc"><code><i>$</i> git commit -m "更新：一言を追加"</code></div></div></div></div><div class="res"><b>結果</b>　diffでは追加行が +、削除行が -。add後はgit diffではなくgit diff --stagedに表示される。</div><div class="plus"><b>＋α</b>　<code>git diff HEAD</code> で、add 済みと未 add をまとめて表示</div></div></div>
+
+</section>
+<section class="sec" id="e5"><div class="row"><div class="left"><p class="tag">演習 1-5</p><h2>git restore</h2><p class="brl">ブランチ：practice/&lt;名前&gt;</p><p class="purpose"><b>目的</b>　コミット前の変更を捨てる操作と、ステージ解除を区別する。</p><p class="purpose"><b>使う場面</b>　試しに変更したが元に戻したいとき。間違って add したファイルをコミット前に外したいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>members/&lt;名前&gt;.html の本文を消して保存し、差分を確認する</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>ソース管理でファイルを右クリック →「変更を破棄（Discard Changes）」</p><p class="hint">破棄前に必ず差分を確認。破棄すると通常は元に戻せない</p><div class="cc"><code><i>$</i> git restore members/&lt;名前&gt;.html</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>もう一度編集して保存し、「＋」でステージする</p><div class="cc"><code><i>$</i> git add members/&lt;名前&gt;.html</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>Staged Changes のファイル横の「−」でステージ解除</p><p class="hint">編集内容は残る</p><div class="cc"><code><i>$</i> git restore --staged members/&lt;名前&gt;.html</code></div></div></div><div class="step"><span class="n">5</span><div class="b"><p>「変更を破棄」で、編集も元に戻す</p></div></div><div class="tailc"><div class="cc"><span class="ct">確認</span><code><i>$</i> git status</code></div></div></div><div class="res"><b>結果</b>　最初のrestoreで内容は直前のコミット時点へ戻る。--stagedはステージ解除だけで、編集内容は残る。</div><div class="plus"><b>＋α</b>　<code>git restore .</code> で全ファイルを一括で戻せる（注意して使う）</div></div></div>
+
+</section>
+<section class="sec" id="e6"><div class="row"><div class="left"><p class="tag">演習 1-6</p><h2>git branch / git switch</h2><p class="brl">ブランチ：practice/&lt;名前&gt; → practice/&lt;名前&gt;2 ／ practice/&lt;名前&gt;2 → practice/&lt;名前&gt;</p><p class="purpose"><b>目的</b>　practice/&lt;名前&gt;2で変更し、基準ブランチと内容が分かれることを確認する。</p><p class="purpose"><b>使う場面</b>　main を触らずに試したいとき。別の修正を並行して進めたいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>practiceブランチに切り替わっている状態で、左下のブランチ名 →「新しいブランチを作成」→ practice/&lt;名前&gt;2</p><div class="cc"><code><i>$</i> git switch -c practice/&lt;名前&gt;2</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>一言を書き換えて保存 →「＋」→ メッセージ「試し：一言を変更」→「✓ コミット」</p><div class="cc"><code><i>$</i> git add members/&lt;名前&gt;.html</code></div><div class="cc"><code><i>$</i> git commit -m "試し：一言を変更"</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>HTMLをブラウザーで開く</p><p class="hint">ファイルを右クリック →「Finderで表示（Mac）／エクスプローラーで表示（Windows）」→ ダブルクリック</p><div class="cc"><span class="ct">Mac</span><code><i>$</i> open members/&lt;名前&gt;.html</code></div><div class="cc"><span class="ct">Win</span><code><i>$</i> Start-Process .\members\&lt;名前&gt;.html</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>左下のブランチ名から practice/&lt;名前&gt; へ戻る</p><p class="hint">ブラウザーを再読み込みする</p><div class="cc"><code><i>$</i> git switch practice/&lt;名前&gt;</code></div></div></div></div><div class="res"><b>結果</b>　practiceブランチ側を開くと元の一言に戻る。ブランチごとに作業中の内容が切り替わる。</div><div class="plus"><b>＋α</b>　<code>git branch -a</code> でリモートのブランチも表示。<code>git checkout -b</code> も同じ動き</div></div></div>
+
+</section>
+<section class="sec" id="e7"><div class="row"><div class="left"><p class="tag">演習 1-7</p><h2>git merge（Fast-forward）</h2><p class="brl">ブランチ：practice/&lt;名前&gt;</p><p class="purpose"><b>目的</b>　practice/&lt;名前&gt;2で試した変更を、practiceブランチに取り込む。</p><p class="purpose"><b>使う場面</b>　作業ブランチの変更が済み、main に取り込みたいとき（その間に main が進んでいない場合）。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>左下のブランチ名で practice/&lt;名前&gt; に切り替える</p><div class="cc"><code><i>$</i> git status</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>コマンドパレット（Ctrl/Cmd + Shift + P）→「Git: Merge Branch...」</p><p class="hint">practice/&lt;名前&gt;2 を選ぶ</p><div class="cc"><code><i>$</i> git merge practice/&lt;名前&gt;2</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>ソース管理のGraphで、履歴が直線になっていることを確認する</p><div class="cc"><code><i>$</i> git log --oneline --graph --decorate</code></div></div></div></div><div class="res"><b>結果</b>　Fast-forwardと表示され、practiceブランチの先頭がpractice/&lt;名前&gt;2のコミットへ進む。履歴は一直線。</div><div class="plus"><b>＋α</b>　<code>git merge --no-ff</code> で、必ず合流のコミットを作れる</div></div></div>
+
+</section>
+<section class="sec" id="e8"><div class="row"><div class="left"><p class="tag">演習 1-8</p><h2>git merge（分岐した変更の統合）</h2><p class="brl">ブランチ：practice/&lt;名前&gt;-hobby → practice/&lt;名前&gt; ／ practice/&lt;名前&gt;</p><p class="purpose"><b>目的</b>　別々に進んだ2つの変更を統合し、マージコミットを確認する。</p><p class="purpose"><b>使う場面</b>　main と作業ブランチがそれぞれ進んだ状態で統合したいとき。複数人が別々の機能を並行して開発したとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>practiceブランチから practice/&lt;名前&gt;-hobby を作成し、趣味欄を編集してcommit</p><div class="cc"><code><i>$</i> git switch -c practice/&lt;名前&gt;-hobby</code></div><div class="cc"><code><i>$</i> git add members/&lt;名前&gt;.html ／ git commit -m "更新：最近ハマっていること"</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>practiceブランチへ戻り、一言を変更してcommit</p><p class="hint">2つのブランチで、別々の変更ができる</p><div class="cc"><code><i>$</i> git switch practice/&lt;名前&gt;</code></div><div class="cc"><code><i>$</i> git add members/&lt;名前&gt;.html ／ git commit -m "更新：一言を変更"</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>Merge Branch で hobby を統合する</p><p class="hint">メッセージ編集画面が開いたら保存して閉じる</p><div class="cc"><code><i>$</i> git merge practice/&lt;名前&gt;-hobby</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>Graphで、枝が分かれて合流していることを確認する</p><div class="cc"><code><i>$</i> git log --oneline --graph --decorate</code></div></div></div><div class="step"><span class="n">5</span><div class="b"><p>Graph / Branches のメニューから、作業ブランチを削除する</p><p class="hint">practice/&lt;名前&gt;-hobby と practice/&lt;名前&gt;2 の2つ</p><div class="cc"><code><i>$</i> git branch -d practice/&lt;名前&gt;-hobby</code></div><div class="cc"><code><i>$</i> git branch -d practice/&lt;名前&gt;2</code></div></div></div></div><div class="res"><b>結果</b>　graphが分岐して合流。branch一覧はmainとpractice/&lt;名前&gt;。趣味と一言の両方が残る。</div><div class="plus"><b>＋α</b>　<code>git switch -</code> で直前のブランチに戻れる</div></div></div>
+
+</section>
+<header class="chap" id="ch-remote"><p class="cn">第5章</p><h1>リモートと Pull Request</h1><p class="cs">演習 2：push・PR・pull・stash・コンフリクト</p></header>
+<section class="sec" id="r1">
+<p class="tag">概念</p><h2>push / fetch / pull</h2><div class="flow"><div class="box">ローカル<small>自分のPC</small></div><div class="arr">git push →<br>← git fetch / pull</div><div class="box gold">リモート（origin）<small>GitHub</small></div></div><ul class="pts"><li>push：自分のコミットをGitHubへ送る</li><li>fetch / pull：他の人の変更を受け取る</li><li>main には直接 push せず、ブランチを作ってPRを出す</li></ul>
+
+
+</section>
+<section class="sec" id="r2"><div class="row"><div class="left"><p class="tag">演習 2-1</p><h2>git push</h2><p class="brl">ブランチ：practice/&lt;名前&gt;</p><p class="purpose"><b>目的</b>　practiceブランチをGitHubに送る</p><p class="purpose"><b>使う場面</b>　作業を他の人と共有したいとき。作業中のものを GitHub にバックアップしたいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>左下のブランチ名が practice/&lt;名前&gt; であることを確認</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>左端の「ソース管理」を開く</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>「ブランチの発行」ボタンをクリック</p><p class="hint">一覧が出たら origin を選ぶ</p><div class="cc"><code><i>$</i> git push -u origin practice/&lt;名前&gt;</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>GitHubのリポジトリのページを開くと、「Compare & pull request」が出ている</p></div></div><div class="tailc"><div class="cc"><span class="ct">確認</span><code><i>$</i> git remote -v</code></div></div></div><div class="res"><b>結果</b>　GitHubに practice/&lt;名前&gt; ブランチができる</div><div class="plus"><b>＋α</b>　<code>-u</code> を付けて送ったので、2回目からは <code>git push</code> だけでよい</div></div></div>
+
+</section>
+<section class="sec" id="r3"><div class="row"><div class="left"><p class="tag">演習 2-2</p><h2>Pull Request の作成</h2><p class="brl">ブランチ：GitHub上の操作（手元は practice/&lt;名前&gt;）</p><p class="purpose"><b>目的</b>　変更の取り込みをお願いする</p><p class="purpose"><b>使う場面</b>　作った変更を main に入れる前に、他の人に確認（レビュー）してもらいたいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>ブラウザで github.com/&lt;owner&gt;/github-practice を開く</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>黄色い帯の「Compare & pull request」をクリック</p><p class="hint">出ていないときは「Pull requests」→「New pull request」</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>タイトル欄に「追加：&lt;名前&gt;の自己紹介」と入力</p></div></div><div class="step"><span class="n">4</span><div class="b"><p>説明欄に、一言を書く</p></div></div><div class="step"><span class="n">5</span><div class="b"><p>右側の「Reviewers」の歯車 → ペアの相手を選ぶ</p><p class="hint">レビューをお願いする人。相手に通知が届く</p></div></div><div class="step"><span class="n">6</span><div class="b"><p>「Assignees」の歯車 →「assign yourself」で自分を選ぶ</p><p class="hint">このPRの担当者。普通は作成した本人</p></div></div><div class="step"><span class="n">7</span><div class="b"><p>「Create pull request」をクリック</p><p class="hint">PRのページが開く</p></div></div></div><div class="res"><b>結果</b>　PRが1つ作られ、「Pull requests」の一覧に出る。右側の Reviewers に相手、Assignees に自分が表示される</div><div class="plus"><b>＋α</b>　まだ途中のときは「Draft pull request」で下書きにできる</div></div></div>
+
+</section>
+<section class="sec" id="ps1">
+<p class="tag">画面の見方</p><h2>Pull Request の作成画面</h2><div class="shotw"><div class="simg"><img src="img/pr_compare.jpg" alt=""><span class="pin" style="left:22.50%;top:44.21%">1</span><span class="pin" style="left:83.12%;top:50.68%">2</span><span class="pin" style="left:76.52%;top:64.36%">3</span><span class="pin" style="left:11.52%;top:77.44%">4</span></div><div class="sleg"><ol><li><span class="pnum">1</span><div><b>base</b> が取り込み先、<b>compare</b> が取り込み元。base は main、compare は自分の practice/&lt;名前&gt;</div></li><li><span class="pnum">2</span><div><b>Able to merge</b> は、コンフリクトなしで取り込める状態</div></li><li><span class="pnum">3</span><div>まだPRがなければ、ここに「Create pull request」が出る（この画面はPR作成済みのため View pull request）</div></li><li><span class="pnum">4</span><div>このPRに含まれるコミット数と、変更されたファイル数</div></li></ol><p class="snote">サインインしていない状態の画面です。実際の画面には、ボタンやコメント欄が追加で表示されます。</p></div></div>
+
+
+</section>
+<section class="sec" id="ps3"><p class="tag">画面の見方</p><h2>Pull Request の画面と Reviewers ・ Assignees</h2><div class="shotw"><div class="simg"><img src="img/pr1_top.jpg" alt=""><span class="pin" style="left:0.00%;top:41.89%">1</span><span class="pin" style="left:63.12%;top:41.89%">2</span><span class="pin" style="left:65.00%;top:49.47%">3</span><span class="pin" style="left:81.25%;top:57.68%">4</span><span class="pin" style="left:81.25%;top:67.79%">5</span></div><div class="sleg"><ol><li><span class="pnum">1</span><div>状態の表示。<b>Open</b>（緑）は、まだマージされていない</div></li><li><span class="pnum">2</span><div>「main ← practice/saito」の向き。practice/saito を main に取り込むPR</div></li><li><span class="pnum">3</span><div><b>Conversation</b>：やり取り　<b>Commits</b>：コミット一覧　<b>Files changed</b>：差分</div></li><li><span class="pnum">4</span><div><b>Reviewers</b>：レビューをお願いする人。この画面ではまだ誰も選ばれていない（No reviews）</div></li><li><span class="pnum">5</span><div><b>Assignees</b>：このPRの担当者。ここでは作成した本人（Kano0725）</div></li></ol><p class="snote">サインインしていない状態の画面です。実際の画面には、ボタンやコメント欄が追加で表示されます。</p></div></div><h3 class="mt">Reviewers と Assignees の違い</h3><div class="crow"><b>Reviewers</b><p>変更を確認してもらう人。選ぶと相手に通知が届き、コメントや Approve（承認）をもらう。演習ではペアの相手を選ぶ。</p></div><div class="crow"><b>Assignees</b><p>そのPRの担当者。指摘への対応やマージまで、責任を持って進める人。普通は作成した本人を選ぶ。</p></div><p class="note">どちらも、PRを作る画面の右側、または作った後のPRの右側にある「Reviewers」「Assignees」の歯車から選べます（サインインが必要）。</p></section>
+<section class="sec" id="ps2">
+<p class="tag">画面の見方</p><h2>Pull Request の一覧</h2><div class="shotw"><div class="simg"><img src="img/pr_list.jpg" alt=""><span class="pin" style="left:23.21%;top:48.57%">1</span><span class="pin" style="left:0.00%;top:55.94%">2</span><span class="pin" style="left:46.88%;top:60.15%">3</span><span class="pin" style="left:89.02%;top:58.05%">4</span><span class="pin" style="left:91.52%;top:24.81%">5</span></div><div class="sleg"><ol><li><span class="pnum">1</span><div><b>Open</b> は未マージ、<b>Closed</b> はマージ済み・取り下げ</div></li><li><span class="pnum">2</span><div>アイコンの色：緑はOpen、紫はマージ済み</div></li><li><span class="pnum">3</span><div><b>Approved</b> は、レビューで承認済みのしるし</div></li><li><span class="pnum">4</span><div>コメント数。クリックするとPRが開く</div></li><li><span class="pnum">5</span><div><b>New pull request</b> から、新しいPRを作ることもできる</div></li></ol></div></div>
+
+
+</section>
+<section class="sec" id="r4"><div class="row"><div class="left"><p class="tag">演習 2-3</p><h2>Pull Request のレビュー</h2><p class="brl">ブランチ：GitHub上の操作（手元は practice/&lt;名前&gt;）</p><p class="purpose"><b>目的</b>　ペアで感想コメントを送り合う</p><p class="purpose"><b>使う場面</b>　他の人の変更をマージ前に確認し、指摘や感想を伝えたいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>「Pull requests」を開き、相手のPRをクリック</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>「Files changed」タブを開く</p><p class="hint">変更されたファイルの差分が出る</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>感想を書きたい行の左の青い「＋」をクリック</p></div></div><div class="step"><span class="n">4</span><div class="b"><p>感想を入力して「Start a review」</p><p class="hint">良かった点を先に書く</p></div></div><div class="step"><span class="n">5</span><div class="b"><p>右上の「Finish your review」→「Comment」→「Submit review」</p></div></div></div><div class="res"><b>結果</b>　相手のPRに、感想コメントがつく</div><div class="plus"><b>＋α</b>　「Add a suggestion」で、修正案をそのまま提案できる</div></div></div>
+
+</section>
+<section class="sec" id="ps4"><p class="tag">画面の見方</p><h2>Files changed（差分の画面）</h2><div class="shotw"><div class="simg"><img src="img/pr1_files.jpg" alt=""><span class="pin" style="left:31.88%;top:66.95%">1</span><span class="pin" style="left:92.50%;top:44.21%">2</span><span class="pin" style="left:37.50%;top:83.79%">3</span><span class="pin" style="left:0.00%;top:90.95%">4</span></div><div class="sleg"><ol><li><span class="pnum">1</span><div>変更されたファイル名</div></li><li><span class="pnum">2</span><div>追加した行数と削除した行数（+22 −0）</div></li><li><span class="pnum">3</span><div>緑の行は追加、赤の行は削除</div></li><li><span class="pnum">4</span><div>行番号にマウスを乗せると「＋」が出る。クリックすると、その行にコメントできる</div></li></ol><p class="snote">サインインしていない状態の画面です。実際の画面には、ボタンやコメント欄が追加で表示されます。</p></div></div></section>
+<section class="sec" id="ps5">
+<p class="tag">画面の見方</p><h2>レビューの表示</h2><div class="shotw"><div class="simg"><img src="img/pr_review.jpg" alt=""><span class="pin" style="left:19.02%;top:31.58%">1</span><span class="pin" style="left:72.23%;top:63.16%">2</span><span class="pin" style="left:45.00%;top:86.47%">3</span></div><div class="sleg"><ol><li><span class="pnum">1</span><div>レビュー全体へのコメント</div></li><li><span class="pnum">2</span><div>行に付けたコメント。どの行への指摘かが、コードと一緒に表示される</div></li><li><span class="pnum">3</span><div><b>approved these changes</b>：承認された</div></li></ol></div></div>
+
+
+</section>
+<section class="sec" id="r5"><div class="row"><div class="left"><p class="tag">演習 2-4</p><h2>Pull Request のマージ</h2><p class="brl">ブランチ：GitHub上の操作（手元は practice/&lt;名前&gt;） ／ practice/&lt;名前&gt; → main</p><p class="purpose"><b>目的</b>　mainに取り込み、手元にも反映する</p><p class="purpose"><b>使う場面</b>　レビューが済んだ変更を、main に取り込みたいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>自分のPRを開く</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>「Merge pull request」→「Confirm merge」</p><p class="hint">マージ方法は、そのまま（Create a merge commit）</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>「Delete branch」をクリック</p></div></div><div class="step"><span class="n">4</span><div class="b"><p>左下（ステータスバー）のブランチ名をクリック → main を選ぶ</p><div class="cc"><code><i>$</i> git switch main</code></div></div></div><div class="step"><span class="n">5</span><div class="b"><p>ソース管理の「…」→「プル」</p><p class="hint">他の人のページが手元に入る</p><div class="cc"><code><i>$</i> git pull</code></div></div></div></div><div class="res"><b>結果</b>　mainに全員のページが入り、手元にも反映される</div><div class="plus"><b>＋α</b>　「Squash and merge」は履歴を1つにまとめる方法。今回は使わない</div></div></div>
+
+</section>
+<section class="sec" id="ps6">
+<p class="tag">画面の見方</p><h2>マージ後の表示</h2><div class="shotw"><div class="simg"><img src="img/pr_merged.jpg" alt=""><span class="pin" style="left:45.00%;top:18.35%">1</span><span class="pin" style="left:53.75%;top:47.97%">2</span><span class="pin" style="left:0.00%;top:4.66%">3</span></div><div class="sleg"><ol><li><span class="pnum">1</span><div>レビューで承認された記録</div></li><li><span class="pnum">2</span><div><b>merged commit … into main</b>：main にマージされた記録</div></li><li><span class="pnum">3</span><div>上部の状態が、紫の <b>Merged</b> に変わる</div></li></ol></div></div>
+
+
+</section>
+<section class="sec" id="r6"><div class="row"><div class="left"><p class="tag">演習 2-5</p><h2>git fetch / git pull</h2><p class="brl">ブランチ：main</p><p class="purpose"><b>目的</b>　fetch と pull の違いを体験する</p><p class="purpose"><b>使う場面</b>　他の人が main を更新した後、最新の状態を手元に反映して作業を始めたいとき。fetch は更新の有無だけ先に確認したいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>ソース管理の「…」→「フェッチ」</p><p class="hint">取得だけ。手元のファイルは変わらない</p><div class="cc"><code><i>$</i> git fetch</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>「グラフ」で、origin/main が進んだことを確認</p><div class="cc"><code><i>$</i> git log --oneline origin/main</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>「…」→「プル」</p><p class="hint">取得して、取り込みまで行う</p><div class="cc"><code><i>$</i> git pull</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>エクスプローラーに、他の人のページが増える</p></div></div></div><div class="res"><b>結果</b>　fetchは見るだけ、pullは取り込みまで行う</div><div class="plus"><b>＋α</b>　<code>git pull --rebase</code> で、合流コミットを作らずに取り込める</div></div></div>
+
+</section>
+<section class="sec" id="r7"><div class="row"><div class="left"><p class="tag">演習 2-6</p><h2>git stash</h2><p class="brl">ブランチ：main</p><p class="purpose"><b>目的</b>　途中の編集を残したまま、別の作業に移る</p><p class="purpose"><b>使う場面</b>　作業の途中で急ぎの修正が入り、コミットせずにブランチを切り替えたいとき。main で編集してしまったとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>自分のファイルを編集して保存する（コミットしない）</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>左端の「ソース管理」（枝分かれのマーク）を開く。変更が出ていることを確認</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>「…」→「スタッシュ」→「スタッシュ」</p><p class="hint">名前を聞かれたら、そのまま Enter</p><div class="cc"><code><i>$</i> git stash</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>変更の一覧が空になり、ファイルが元の状態に戻る</p></div></div><div class="step"><span class="n">5</span><div class="b"><p>「…」→「スタッシュ」→「最新のスタッシュを適用して削除」</p><p class="hint">編集が戻る</p><div class="cc"><code><i>$</i> git stash pop</code></div></div></div><div class="tailc"><div class="cc"><span class="ct">確認</span><code><i>$</i> git stash list</code></div></div></div><div class="res"><b>結果</b>　編集内容が退避され、あとで元に戻せる</div><div class="plus"><b>＋α</b>　<code>git stash -u</code> は未追跡ファイルも退避。<code>git stash push -m "メモ"</code> で名前をつけられる</div></div></div>
+
+</section>
+<section class="sec" id="cf1">
+<p class="tag">概念</p><h2>コンフリクトとは</h2><p class="body">同じ行を、別々に変更したときに起こります。Gitは自動で選べないので、人が決めます。</p><div class="code">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD　<span class="c">← 自分の変更</span><br>自分が書いた文<br>=======<br>相手が書いた文<br>&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main　<span class="c">← 相手の変更</span></div><p class="lead">残す行を選び、マーカーの3種類の行をすべて消す。</p>
+
+
+</section>
+<section class="sec" id="cf2"><div class="row"><div class="left"><p class="tag">演習 2-7</p><h2>コンフリクトの解消（pullで発生）</h2><p class="brl">ブランチ：main</p><p class="purpose"><b>目的</b>　TOPの同じ行を変更して、合流させる</p><p class="purpose"><b>使う場面</b>　同じ行を別の人が変更していて、pull や merge でコンフリクトが出たとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>index.html を開き、自分のグループの①の行を書き換えて保存</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>「＋」→メッセージ→「コミット」→「変更の同期」（GitHubに送る）</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>「…」→「プル」で、他の人の変更を取り込む</p><p class="hint">「コンフリクトがあります」と出る</p><div class="cc"><code><i>$</i> git fetch ／ git merge origin/main</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>ソース管理の「マージの変更」の index.html をクリック</p><p class="hint">マーカー（&lt;&lt;&lt;&lt;&lt;&lt;&lt;）が表示される</p></div></div><div class="step"><span class="n">5</span><div class="b"><p>「現在の変更を取り込む」「入力側の変更を取り込む」「両方の変更を取り込む」から選ぶ</p><p class="hint">①は片方、②は両方を選ぶ</p></div></div><div class="step"><span class="n">6</span><div class="b"><p>保存 →「＋」でステージ →「コミット」→「変更の同期」</p><div class="cc"><code><i>$</i> git add index.html ／ git commit ／ git push</code></div></div></div></div><div class="res"><b>結果</b>　マーカーが消え、TOPに両方のひとことが反映される</div><div class="plus"><b>＋α</b>　<code>git merge --abort</code> で、合流を最初の状態に戻して中止できる</div></div></div>
+
+</section>
+<section class="sec" id="cf3"><div class="row"><div class="left"><p class="tag">演習 2-8</p><h2>コンフリクトの解消（Pull Requestで発生）</h2><p class="brl">ブランチ：main → conflict/&lt;名前&gt; ／ GitHub上の操作（手元は conflict/&lt;名前&gt;）</p><p class="purpose"><b>目的</b>　Pull Request がコンフリクトしたとき、GitHub上で解消してマージする。</p><p class="purpose"><b>使う場面</b>　Pull Request を出したあと、他の人の変更が先に main に入り、PR にコンフリクトの表示が出たとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>mainを最新にして、ブランチ conflict/&lt;名前&gt; を作る</p><p class="hint">左下のブランチ名 → main →「…」→「プル」→ 左下のブランチ名 →「新しいブランチを作成」</p><div class="cc"><code><i>$</i> git switch -c conflict/&lt;名前&gt;</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>index.html の、ペアで決めた同じ行を書き換えて、コミットする</p><p class="hint">2人とも、同じ行を別の文に変える</p><div class="cc"><code><i>$</i> git add index.html ／ git commit -m "更新：ひとこと"</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>「ブランチの発行」→ GitHubで Pull Request を作る</p><p class="hint">タイトルは「更新：&lt;名前&gt;のひとこと」</p><div class="cc"><code><i>$</i> git push -u origin conflict/&lt;名前&gt;</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>2人のうち、先に作った方のPRをマージする</p><p class="hint">もう1人のPRに「This branch has conflicts that must be resolved」と出る</p></div></div><div class="step"><span class="n">5</span><div class="b"><p>コンフリクトした方のPRで「Resolve conflicts」をクリックする</p><p class="hint">ブラウザー上のエディターが開き、マーカー（&lt;&lt;&lt;&lt;&lt;&lt;&lt;）が表示される</p><div class="cc"><span class="ct">手元で解消する場合</span><code><i>$</i> git fetch</code></div><div class="cc"><code><i>$</i> git merge origin/main</code></div><div class="cc"><code><i>$</i> git add index.html ／ git commit</code></div><div class="cc"><code><i>$</i> git push</code></div></div></div><div class="step"><span class="n">6</span><div class="b"><p>残す行を選び、マーカーの3種類の行を消す</p><p class="hint">両方の文を残してもよい</p></div></div><div class="step"><span class="n">7</span><div class="b"><p>「Mark as resolved」→「Commit merge」をクリックする</p></div></div><div class="step"><span class="n">8</span><div class="b"><p>PRのページに戻り、「Merge pull request」でマージする</p></div></div></div><div class="res"><b>結果</b>　PRの「Conflicts」の表示が消え、マージできる。mainに、2人の変更が反映される。</div><div class="plus"><b>＋α</b>　ブラウザー上ではなく、手元でも解消できる。conflict/&lt;名前&gt; に切り替えて git merge origin/main を実行し、2-7 と同じ手順で解消してから push する</div></div></div>
+
+</section>
+<header class="chap" id="ch-through"><p class="cn">第6章</p><h1>通し演習</h1><p class="cs">演習 3：Issue から Release まで</p></header>
+<section class="sec" id="t2">
+<p class="tag">通し演習</p><h2>Issue（作業依頼）</h2><ul class="pts"><li>TOPに「このサイトについて」を追加する</li><li>自分の「担当している仕事」を充実させる</li><li>TOPのメンバー紹介文を磨く（別のIssueと同じ行を変更する）</li><li>main に入った誤りを、revert で取り消す（演習 4-2）</li></ul><p class="lead">自分の担当を決めて、Assigneesに自分を設定する。</p>
+
+
+</section>
+<section class="sec" id="t3"><div class="row"><div class="left"><p class="tag">演習 3-1</p><h2>Issue から Pull Request まで</h2><p class="brl">ブランチ：main → feature/issue-&lt;番号&gt; ／ feature/issue-&lt;番号&gt;</p><p class="purpose"><b>目的</b>　実務の流れを通して体験する</p><p class="purpose"><b>使う場面</b>　依頼（Issue）を受けて、ブランチの作成から Pull Request まで、実務の流れで進めるとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>GitHubの「Issues」で、自分の担当のIssue番号を確認</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>左下（ステータスバー）のブランチ名をクリック → main を選び、「…」→「プル」で最新にする</p><div class="cc"><code><i>$</i> git switch main ／ git pull</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>左下のブランチ名 →「新しいブランチを作成...」→ feature/issue-&lt;番号&gt;</p><div class="cc"><code><i>$</i> git switch -c feature/issue-&lt;番号&gt;</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>ファイルを編集して保存</p></div></div><div class="step"><span class="n">5</span><div class="b"><p>「＋」→ メッセージ（末尾に「（#番号）」）→「コミット」</p><div class="cc"><code><i>$</i> git add . ／ git commit -m "更新：…（#番号）"</code></div></div></div><div class="step"><span class="n">6</span><div class="b"><p>「ブランチの発行」をクリック</p><div class="cc"><code><i>$</i> git push -u origin feature/issue-&lt;番号&gt;</code></div></div></div><div class="step"><span class="n">7</span><div class="b"><p>GitHubでPRを作る。説明に「Closes #番号」と書く</p></div></div></div><div class="res"><b>結果</b>　IssueとひもづいたPRができる</div><div class="plus"><b>＋α</b>　PRの説明に「Closes #番号」と書くと、マージ時にIssueが自動で閉じる</div></div></div>
+
+</section>
+<section class="sec" id="t4">
+<p class="tag">通し演習</p><h2>レビューとコンフリクト</h2><ol class="pts"><li>① 相手のPRに、感想と改善提案をコメントする</li><li>② TOPの同じ行を変更したPRは、コンフリクトになる</li><li>③ <code>git fetch</code> → <code>git merge origin/main</code> → 解消 → add → commit → push</li></ol><div class="plus"><b>＋α</b>　GitHub上の「Resolve conflicts」ボタンでも解消できる</div>
+
+
+</section>
+<section class="sec" id="t6"><div class="row"><div class="left"><p class="tag">演習 3-2</p><h2>Release と gift/handbook</h2><p class="brl">ブランチ：GitHub上の操作（手元は main） ／ main</p><p class="purpose"><b>目的</b>　成果物をリリースし、資料を手元に取り込む</p><p class="purpose"><b>使う場面</b>　区切りの版（v1.0）として成果物を残したいとき。配布資料を共有したいとき。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>GitHubのリポジトリの右側「Releases」→「Draft a new release」</p><p class="hint">タグに v1.0 を入力</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>「Publish release」をクリック</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>「Pull requests」から gift/handbook のPRを開き、マージする</p></div></div><div class="step"><span class="n">4</span><div class="b"><p>左下（ステータスバー）のブランチ名をクリック → main を選ぶ</p><div class="cc"><code><i>$</i> git switch main</code></div></div></div><div class="step"><span class="n">5</span><div class="b"><p>ソース管理の「…」→「プル」</p><p class="hint">エクスプローラーに resources フォルダが増える</p><div class="cc"><code><i>$</i> git pull</code></div></div></div></div><div class="res"><b>結果</b>　手元に resources/（コマンドシート・FAQ・用語集）が入る</div><div class="plus"><b>＋α</b>　タグだけ作る場合は <code>git tag v1.0</code> → <code>git push origin v1.0</code></div></div></div>
+
+</section>
+<section class="sec" id="f1">
+<p class="tag">GitHubの機能</p><h2>研修で使った機能</h2><ul class="pts"><li>Issue：作業の依頼と記録</li><li>Pull Request とレビュー：変更を確認してから取り込む</li><li>Release：成果物の区切りを残す</li></ul>
+
+
+</section>
+<section class="sec" id="f2">
+<p class="tag">GitHubの機能</p><h2>その他の便利な機能</h2><ul class="pts"><li>テンプレート：Issue や PR の書き方をそろえる</li><li>Projects：作業の状況を看板で管理する</li><li>ブラウザ上の編集：リポジトリのページで <code>.</code> キーを押す</li></ul>
+
+
+</section>
+<section class="sec" id="f3">
+<p class="tag">GitHubの機能</p><h2>管理・自動化の機能</h2><ul class="pts"><li>ブランチ保護：mainへの直接pushを禁止する</li><li>権限管理：誰が何をできるかを決める</li><li>Actions：自動でテストや処理を実行する</li></ul>
+
+
+
+<ul class="pts"><li>Pages：HTMLをWebサイトとして公開する</li><li>Copilot：コードの記述を補助する</li><li>Dependabot：依存関係の更新を自動で提案する</li></ul>
+
+
+</section>
+<section class="sec" id="gift">
+<p class="tag">配布資料</p><h2>resources/ フォルダ</h2><div class="code"><p>resources/</p><p>├─ command-sheet.md　<span class="c">コマンドの早見表（コピペ用）</span></p><p>├─ faq.md　<span class="c">よくある質問</span></p><p>└─ glossary.md　<span class="c">用語集</span></p></div><p class="body">演習 3-2 で gift/handbook のPRをマージして pull すると、手元に入ります。</p>
+
+
+</section>
+<header class="chap" id="ch-caution"><p class="cn">第7章</p><h1>注意が必要な操作</h1><p class="cs">普段は使わないコマンドのリスクと、使ってはいけない場面</p></header>
+<section class="sec" id="cx-intro">
+<p class="tag">注意が必要な操作</p><h2>この章で扱う操作について</h2>
+<p class="body">ここで紹介する操作は、普段の作業ではほとんど使いません。使い方を間違えると、自分やチームの作業が消えたり、履歴が食い違ったりします。必要になったときは、この章で「リスク」と「使ってはいけない場面」を確認してから使ってください。迷ったら、実行する前にチームに相談します。</p>
+<div class="three">
+<div><b>履歴を書き換える</b>reset ／ rebase ／ commit --amend ／ push --force。push済みのコミットに使うと、他の人の手元と履歴が食い違う。</div>
+<div><b>作業内容を消す</b>reset --hard ／ restore ／ clean ／ stash drop ／ branch -D。コミットしていない変更は、消すと元に戻せない。</div>
+<div><b>取り消しを記録する</b>revert。履歴は残るので比較的安全だが、main に勝手に行うとチームの作業に影響する。</div>
+</div>
+<div class="warn"><b>共通のルール</b>
+<ul><li>main など、みんなが使うブランチの履歴は書き換えない</li><li>実行する前に <code>git status</code> で、コミットしていない変更が残っていないか確認する</li><li>消してしまったコミットは <code>git reflog</code> で探せることが多い。コミットしていない変更は戻せない</li></ul></div>
+</section>
+<section class="sec" id="cx-a"><p class="tag">注意が必要な操作</p><h2>取り消し・書き換えのコマンド</h2><div class="ccard" id="cx-revert"><h3><code>git revert &lt;ID&gt;</code></h3>
+<p class="what">指定したコミットを打ち消す、新しいコミットを作る。元のコミットは履歴に残る。</p>
+<div class="cgrid">
+<div class="risk"><b>リスク</b><ul><li>戻すコミットを間違えると、必要な変更まで消える</li><li>マージコミットを戻すには <code>-m 1</code> などの指定が必要で、扱いが難しい</li><li>revert した変更をもう一度入れるには「revert の revert」が必要になる</li></ul></div>
+<div class="dont"><b>使ってはいけない場面</b><ul><li>main で、チームに相談せずに直接行う</li><li>原因が分からないまま、とりあえず戻す</li><li>まだ push していない自分のコミット（修正コミットや <code>reset --soft</code> で足りる）</li></ul></div>
+<div class="safe"><b>使う前に・代わりに</b><ul><li>小さな誤りなら、修正のコミットを追加するだけで済むことが多い</li><li>main を戻すときは、ブランチで revert して Pull Request を出す</li><li>戻す前に <code>git show &lt;ID&gt;</code> で中身を確認する</li></ul></div>
+</div></div><div class="ccard" id="cx-reset-hard"><h3><code>git reset --hard &lt;ID&gt;</code></h3>
+<p class="what">指定したコミットまで戻し、それ以降のコミットと、コミットしていない変更をすべて消す。</p>
+<div class="cgrid">
+<div class="risk"><b>リスク</b><ul><li>コミットしていない変更は、元に戻せない</li><li>push 済みのコミットを消すと、リモートと履歴が食い違う</li></ul></div>
+<div class="dont"><b>使ってはいけない場面</b><ul><li>push 済みのコミットを取り消したいとき（revert を使う）</li><li>コミットしていない変更が残っているとき</li></ul></div>
+<div class="safe"><b>使う前に・代わりに</b><ul><li>実行前に <code>git status</code> と <code>git log --oneline</code> で確認する</li><li>残したい変更があれば、先に <code>git stash</code></li><li>誤って実行したら <code>git reflog</code> で、消えたコミットのIDを探す</li></ul></div>
+</div></div><div class="ccard" id="cx-reset-soft"><h3><code>git reset --soft ／ --mixed</code></h3>
+<p class="what">コミットだけを取り消し、変更内容は残す。--soft はステージに、--mixed（既定）は作業フォルダに残る。</p>
+<div class="cgrid">
+<div class="risk"><b>リスク</b><ul><li>push 済みのコミットに使うと、リモートと履歴が食い違う</li></ul></div>
+<div class="dont"><b>使ってはいけない場面</b><ul><li>push 済みのコミット</li></ul></div>
+<div class="safe"><b>使う前に・代わりに</b><ul><li>直前のコミットをやり直したいときは <code>git reset --soft HEAD~1</code></li><li>VS Code では「…」→「コミット」→「前回のコミットを元に戻す」</li></ul></div>
+</div></div><div class="ccard" id="cx-amend"><h3><code>git commit --amend</code></h3>
+<p class="what">直前のコミットを作り直す。メッセージの修正や、入れ忘れたファイルの追加に使う。</p>
+<div class="cgrid">
+<div class="risk"><b>リスク</b><ul><li>コミットIDが変わるため、push 済みだと履歴が食い違う</li></ul></div>
+<div class="dont"><b>使ってはいけない場面</b><ul><li>すでに push したコミット</li></ul></div>
+<div class="safe"><b>使う前に・代わりに</b><ul><li>push 前の、直前のコミットにだけ使う</li><li>push 済みなら、修正のコミットを追加する</li></ul></div>
+</div></div><div class="ccard" id="cx-force"><h3><code>git push --force</code></h3>
+<p class="what">リモートの履歴を、手元の履歴で上書きする。</p>
+<div class="cgrid">
+<div class="risk"><b>リスク</b><ul><li>他の人が push したコミットが、リモートから消える</li><li>消えたコミットは、他の人の手元にしか残らない</li></ul></div>
+<div class="dont"><b>使ってはいけない場面</b><ul><li>main など、みんなが使うブランチ</li><li>自分以外も push するブランチ</li><li>push が拒否されたとき（pull で取り込んでから push する）</li></ul></div>
+<div class="safe"><b>使う前に・代わりに</b><ul><li>研修・普段の作業では使わない</li><li>どうしても必要なら、自分だけのブランチで <code>--force-with-lease</code>（他の人の更新があれば止まる）を使う</li></ul></div>
+</div></div><div class="ccard" id="cx-rebase"><h3><code>git rebase</code></h3>
+<p class="what">コミットを別の土台の上に付け替え、履歴を一直線にする。履歴は書き換わる。</p>
+<div class="cgrid">
+<div class="risk"><b>リスク</b><ul><li>push 済みのコミットを付け替えると、他の人の手元と食い違う</li><li>途中でコンフリクトが続くと、状況が分かりにくくなる</li></ul></div>
+<div class="dont"><b>使ってはいけない場面</b><ul><li>push 済みのブランチ、みんなが使うブランチ</li><li>チームのルールが merge のとき</li></ul></div>
+<div class="safe"><b>使う前に・代わりに</b><ul><li>この研修では merge を使う</li><li>途中で分からなくなったら <code>git rebase --abort</code> で元に戻す</li></ul></div>
+</div></div></section>
+<section class="sec" id="cx-b"><p class="tag">注意が必要な操作</p><h2>変更・ファイルを消すコマンド</h2><div class="ccard" id="cx-restore"><h3><code>git restore &lt;ファイル&gt;</code></h3>
+<p class="what">コミットしていない変更を捨て、最後のコミットの状態に戻す。VS Code の「変更を破棄」も同じ。</p>
+<div class="cgrid">
+<div class="risk"><b>リスク</b><ul><li>捨てた変更は、元に戻せない（ゴミ箱にも入らない）</li></ul></div>
+<div class="dont"><b>使ってはいけない場面</b><ul><li>変更の中身を確認していないとき</li><li>ファイル名を指定せず <code>git restore .</code> で全部戻すとき（まとめて消える）</li></ul></div>
+<div class="safe"><b>使う前に・代わりに</b><ul><li>先に <code>git diff &lt;ファイル&gt;</code> で内容を確認する</li><li>迷ったら <code>git stash</code> で一時的に退避する</li></ul></div>
+</div></div><div class="ccard" id="cx-clean"><h3><code>git clean -fd</code></h3>
+<p class="what">Git が管理していない（未追跡の）ファイルやフォルダを削除する。</p>
+<div class="cgrid">
+<div class="risk"><b>リスク</b><ul><li>ゴミ箱に入らず、完全に削除される</li><li>.gitignore 対象以外の、作りかけの新規ファイルも消える</li></ul></div>
+<div class="dont"><b>使ってはいけない場面</b><ul><li>何が消えるか確認していないとき</li></ul></div>
+<div class="safe"><b>使う前に・代わりに</b><ul><li>必ず先に <code>git clean -n</code>（消える予定の一覧を表示するだけ）で確認する</li></ul></div>
+</div></div><div class="ccard" id="cx-stashdrop"><h3><code>git stash drop ／ clear</code></h3>
+<p class="what">スタッシュ（一時退避した変更）を削除する。clear はすべて削除する。</p>
+<div class="cgrid">
+<div class="risk"><b>リスク</b><ul><li>削除したスタッシュは、基本的に戻せない</li></ul></div>
+<div class="dont"><b>使ってはいけない場面</b><ul><li>中身を確認していないとき</li></ul></div>
+<div class="safe"><b>使う前に・代わりに</b><ul><li><code>git stash list</code> と <code>git stash show -p stash@{0}</code> で中身を確認する</li><li>戻したいなら drop ではなく <code>git stash pop</code></li></ul></div>
+</div></div><div class="ccard" id="cx-branchD"><h3><code>git branch -D &lt;名前&gt;</code></h3>
+<p class="what">マージしていないブランチも、強制的に削除する。</p>
+<div class="cgrid">
+<div class="risk"><b>リスク</b><ul><li>マージしていないコミットが、ブランチごと見えなくなる</li></ul></div>
+<div class="dont"><b>使ってはいけない場面</b><ul><li>そのブランチの作業が不要か確認していないとき</li></ul></div>
+<div class="safe"><b>使う前に・代わりに</b><ul><li>普段は <code>git branch -d</code>（未マージなら止まる）を使う</li><li>消してしまったら <code>git reflog</code> でIDを探し、<code>git branch &lt;名前&gt; &lt;ID&gt;</code> で戻す</li></ul></div>
+</div></div><div class="ccard" id="cx-cherry"><h3><code>git cherry-pick &lt;ID&gt;</code></h3>
+<p class="what">別のブランチの、特定のコミットだけを取り込む。</p>
+<div class="cgrid">
+<div class="risk"><b>リスク</b><ul><li>同じ変更が別のコミットとして2つでき、後のマージでコンフリクトしやすい</li></ul></div>
+<div class="dont"><b>使ってはいけない場面</b><ul><li>ブランチ全体を取り込めば済むとき</li></ul></div>
+<div class="safe"><b>使う前に・代わりに</b><ul><li>普段は merge や Pull Request で取り込む</li><li>途中でやめたいときは <code>git cherry-pick --abort</code></li></ul></div>
+</div></div></section>
+<section class="sec" id="cx-ex1"><div class="row"><div class="left"><p class="tag">演習 4-1</p><h2>git revert（自分のブランチで試す）</h2><p class="brl">ブランチ：practice/&lt;名前&gt;</p>
+<div class="warn"><b>注意</b>練習は、自分の practice ブランチで行います。main では行いません。</div>
+<p class="purpose"><b>目的</b>　履歴を消さずに、変更を取り消す流れを体験する。</p><p class="purpose"><b>使う場面</b>　push 済みの変更に不具合が見つかり、履歴を残したまま取り消したいとき。</p>
+<div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>左下のブランチ名が practice/&lt;名前&gt; であることを確認</p><div class="cc"><code><i>$</i> git switch practice/&lt;名前&gt;</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>「ターミナル」→「新しいターミナル」を開き、履歴を表示する</p><p class="hint">取り消したいコミットのID（先頭の英数字）をメモ。一番上（最新）のコミットを選ぶと、コンフリクトが起きにくい</p><div class="cc"><code><i>$</i> git log --oneline</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>取り消す前に、そのコミットの中身を確認する</p><div class="cc"><code><i>$</i> git show &lt;コミットID&gt;</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>打ち消しのコミットを作る</p><p class="hint">メッセージのタブが開いたら、保存して閉じる</p><div class="cc"><code><i>$</i> git revert &lt;コミットID&gt;</code></div></div></div><div class="step"><span class="n">5</span><div class="b"><p>「グラフ」で、「Revert …」のコミットが増えたことを確認</p></div></div></div><div class="res"><b>結果</b>　「Revert …」のコミットが追加され、内容は元に戻る。元のコミットも履歴に残る。</div><div class="plus"><b>＋α</b>　<code>git revert -n &lt;ID&gt;</code> は、コミットせずに打ち消しだけ行う</div></div></div></section>
+<section class="sec" id="cx-ex2"><div class="row"><div class="left"><p class="tag">演習 4-2</p><h2>main に入った誤りを revert で戻す</h2><p class="brl">ブランチ：main → revert/&lt;名前&gt;</p>
+<div class="warn"><b>注意</b>main に直接 revert して push しません。必ずブランチを作り、Pull Request でレビューを受けます。実務では、戻してよいかチームに相談してから行います。</div>
+<p class="purpose"><b>目的</b>　main に入ってしまった誤りを、Pull Request を通して安全に戻す。</p><p class="purpose"><b>使う場面</b>　レビューをすり抜けて main に入った不具合を、取り消したいとき。</p>
+<div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>main を最新にする</p><div class="cc"><code><i>$</i> git switch main</code></div><div class="cc"><code><i>$</i> git pull</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>戻すためのブランチを作る</p><div class="cc"><code><i>$</i> git switch -c revert/&lt;名前&gt;</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>誤りのコミットのIDを探し、中身を確認する</p><p class="hint">「グラフ」でも探せる</p><div class="cc"><code><i>$</i> git log --oneline</code></div><div class="cc"><code><i>$</i> git show &lt;コミットID&gt;</code></div></div></div><div class="step"><span class="n">4</span><div class="b"><p>打ち消しのコミットを作る</p><p class="hint">メッセージのタブは、保存して閉じる</p><div class="cc"><code><i>$</i> git revert &lt;コミットID&gt;</code></div></div></div><div class="step"><span class="n">5</span><div class="b"><p>GitHub に送り、Pull Request を作る</p><p class="hint">レビューを受けてからマージする</p><div class="cc"><code><i>$</i> git push -u origin revert/&lt;名前&gt;</code></div></div></div></div><div class="res"><b>結果</b>　レビュー後にマージすると、「Revert …」のコミットが main に入り、誤りが取り消される。</div></div></div></section>
+<header class="chap" id="ch-trouble"><p class="cn">第8章</p><h1>困ったときの手順書</h1><p class="cs">ケース別の対処</p></header>
+<section class="sec" id="trb-intro"><p class="tag">困ったときの手順書</p><h2>まず確認すること</h2>
+<p class="body">困ったときは、慌てて操作を重ねないことが大切です。次の順で状況を確かめてから、下のケース別の手順を探してください。</p>
+<ul class="pts"><li><code>git status</code> を実行し、表示された英文を読む。次に打つべきコマンドが書かれていることが多い</li><li><code>git log --oneline --graph --all</code> で、いまどのブランチの、どのコミットにいるかを見る</li><li>分からないまま <code>--force</code> や <code>reset --hard</code> を実行しない。エラー文をそのまま共有して相談する</li></ul></section>
+<section class="sec" id="trb-abort"><p class="tag">困ったときの手順書</p><h2>途中でやめたい（abort）</h2><details class="case" id="t-merge-abort"><summary><span class="cq">pull やマージでコンフリクトしたが、いったんやめたい</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　コンフリクトの解消中に、マージする前の状態に戻したい。pull は内部でマージを行うため、pull 中も同じ手順。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>マージを中止する</p><p class="hint">マージする前の状態に戻る</p><div class="cc"><code><i>$</i> git merge --abort</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>状態を確認する</p><div class="cc"><code><i>$</i> git status</code></div></div></div></div></div></details><details class="case" id="t-rebase-abort"><summary><span class="cq">rebase の途中で分からなくなった</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　rebase 中にコンフリクトが続き、状況が分からなくなった。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>rebase を中止する</p><p class="hint">rebase を始める前の状態に戻る</p><div class="cc"><code><i>$</i> git rebase --abort</code></div></div></div></div></div></details><details class="case" id="t-cherry-abort"><summary><span class="cq">cherry-pick や revert の途中でコンフリクトした</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　取り込みや打ち消しの途中でコンフリクトし、やめたい。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>実行中の操作を中止する</p><p class="hint">使った方のコマンドに --abort を付ける</p><div class="cc"><span class="ct">cherry-pick</span><code><i>$</i> git cherry-pick --abort</code></div><div class="cc"><span class="ct">revert</span><code><i>$</i> git revert --abort</code></div></div></div></div></div></details><details class="case" id="t-stash-conflict"><summary><span class="cq">stash pop でコンフリクトした</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　退避した変更を戻したら、コンフリクトになった。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>そのまま解消する場合は、ファイルを直して add する</p><p class="hint">コンフリクトした場合、スタッシュは削除されずに残っている</p><div class="cc"><code><i>$</i> git add &lt;ファイル&gt;</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>解消が済んで不要になったら、スタッシュを削除する</p><div class="cc"><code><i>$</i> git stash drop</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>やめる場合は、pop する前の状態に戻す</p><p class="hint">スタッシュは一覧に残っているので、後でやり直せる</p><div class="cc"><code><i>$</i> git reset --merge</code></div></div></div></div></div></details><details class="case" id="t-vim"><summary><span class="cq">黒い画面（Vim）が開いて、抜けられない</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　マージや revert のときに、コミットメッセージを入力する画面がターミナルに開いた。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p><b>Esc</b> キーを押す</p></div></div><div class="step"><span class="n">2</span><div class="b"><p><code>:wq</code> と入力して <b>Enter</b></p><p class="hint">保存して閉じる。マージや revert が完了する</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>再発防止：エディタを VS Code にする</p><div class="cc"><code><i>$</i> git config --global core.editor "code --wait"</code></div></div></div></div></div></details></section>
+<section class="sec" id="trb-commit"><p class="tag">困ったときの手順書</p><h2>コミットを直したい</h2><details class="case" id="t-msg"><summary><span class="cq">コミットメッセージを間違えた</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　直前のコミットのメッセージを直したい。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>push 前なら、直前のコミットを作り直す</p><div class="cc"><code><i>$</i> git commit --amend -m "正しいメッセージ"</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>push 済みなら、そのままにする</p><p class="hint">次のコミットのメッセージで補足する</p></div></div></div><div class="warn"><b>注意</b>push 済みのコミットに --amend は使いません（<a href="#cx-amend">注意が必要な操作</a>）。</div></div></details><details class="case" id="t-forgot"><summary><span class="cq">ファイルを入れ忘れてコミットした</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　直前のコミットに、ファイルを追加したい。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>push 前なら、ファイルを add して、直前のコミットに含める</p><div class="cc"><code><i>$</i> git add &lt;ファイル&gt;</code></div><div class="cc"><code><i>$</i> git commit --amend --no-edit</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>push 済みなら、追加のコミットを作る</p><div class="cc"><code><i>$</i> git add &lt;ファイル&gt;</code></div><div class="cc"><code><i>$</i> git commit -m "追加：…"</code></div></div></div></div></div></details><details class="case" id="t-undo"><summary><span class="cq">直前のコミットを取り消したい（push 前）</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　コミットしたが、まだ push していない。コミットだけ取り消して、変更は残したい。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>コミットを取り消す</p><p class="hint">変更はステージに残る</p><div class="cc"><code><i>$</i> git reset --soft HEAD~1</code></div></div></div></div><p class="vs"><b>VS Code では</b>　「ソース管理」の「…」→「コミット」→「前回のコミットを元に戻す」</p><div class="warn"><b>注意</b>push 済みの場合は、この方法は使いません。次のケースを見てください。</div></div></details><details class="case" id="t-undo-pushed"><summary><span class="cq">push 済みのコミットを取り消したい</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　GitHub に送った後で、誤りに気づいた。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>小さな誤りなら、修正のコミットを追加して push する</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>取り消す必要があるなら、チームに相談したうえで revert を使う</p><p class="hint">手順は「<a href="#cx-ex2">main に入った誤りを revert で戻す</a>」</p></div></div></div><div class="warn"><b>注意</b>reset や push --force で履歴を消しません。</div></div></details><details class="case" id="t-secret"><summary><span class="cq">パスワードやAPIキーをコミットしてしまった</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　秘密情報を含むファイルをコミットした。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>push 前なら、コミットを取り消して、ファイルを .gitignore に入れる</p><div class="cc"><code><i>$</i> git reset --soft HEAD~1</code></div><div class="cc"><code><i>$</i> git restore --staged &lt;ファイル&gt;</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>push 済みなら、すぐに管理者に連絡する</p><p class="hint">最優先は、そのパスワードやキーを無効にして再発行すること。履歴から消すだけでは不十分</p></div></div></div><div class="warn"><b>注意</b>GitHub に一度でも送った秘密情報は、漏れたものとして扱います。</div></div></details></section>
+<section class="sec" id="trb-branch"><p class="tag">困ったときの手順書</p><h2>ブランチを間違えた</h2><details class="case" id="t-main-edit"><summary><span class="cq">main で編集してしまった（まだコミットしていない）</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　作業ブランチに切り替えずに、main でファイルを編集していた。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>編集した内容ごと、新しいブランチに移る</p><p class="hint">コミットしていない変更は、そのまま新しいブランチに持っていける</p><div class="cc"><code><i>$</i> git switch -c practice/&lt;名前&gt;3</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>新しいブランチでコミットする</p></div></div></div><p class="vs"><b>VS Code では</b>　左下のブランチ名 →「新しいブランチを作成」</p></div></details><details class="case" id="t-main-commit"><summary><span class="cq">main にコミットしてしまった（まだ push していない）</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　作業ブランチのつもりで、main にコミットした。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>いまの状態で、新しいブランチを作る</p><p class="hint">コミットは新しいブランチに残る</p><div class="cc"><code><i>$</i> git branch practice/&lt;名前&gt;3</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>main をリモートと同じ状態に戻す</p><div class="cc"><code><i>$</i> git reset --hard origin/main</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>新しいブランチに切り替えて、作業を続ける</p><div class="cc"><code><i>$</i> git switch practice/&lt;名前&gt;3</code></div></div></div></div><div class="warn"><b>注意</b>手順2の前に <code>git status</code> で、コミットしていない変更がないことを確認します。残っていると消えます。push 済みの場合はこの手順を使わず、相談してください。</div></div></details><details class="case" id="t-switch-blocked"><summary><span class="cq">ブランチを切り替えられない</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　切り替えようとすると「Your local changes would be overwritten」と表示される。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>変更をコミットするか、一時的に退避する</p><div class="cc"><span class="ct">コミット</span><code><i>$</i> git commit -am "作業途中"</code></div><div class="cc"><span class="ct">退避</span><code><i>$</i> git stash</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>ブランチを切り替える</p><p class="hint">退避した場合は、戻ってきてから <code>git stash pop</code></p><div class="cc"><code><i>$</i> git switch &lt;ブランチ&gt;</code></div></div></div></div></div></details><details class="case" id="t-detached"><summary><span class="cq">「detached HEAD」と表示された</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　過去のコミットを開いたら、ブランチにいない状態になった。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>何も作業していなければ、ブランチに戻る</p><div class="cc"><code><i>$</i> git switch main</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>その状態で作業してコミットしていたら、ブランチにして残す</p><div class="cc"><code><i>$</i> git switch -c &lt;新しいブランチ名&gt;</code></div></div></div></div></div></details><details class="case" id="t-deleted"><summary><span class="cq">ブランチやコミットを消してしまった</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　ブランチを削除した、reset で戻しすぎた。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>操作の履歴を表示し、戻したい時点のIDを探す</p><div class="cc"><code><i>$</i> git reflog</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>そのIDから、ブランチを作り直す</p><div class="cc"><code><i>$</i> git branch &lt;名前&gt; &lt;ID&gt;</code></div></div></div></div><div class="warn"><b>注意</b>戻せるのはコミットしたものだけです。コミットしていない変更は戻せません。</div></div></details></section>
+<section class="sec" id="trb-remote"><p class="tag">困ったときの手順書</p><h2>pull・push・Pull Request</h2><details class="case" id="t-rejected"><summary><span class="cq">push が拒否された（rejected）</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　「rejected」「fetch first」「non-fast-forward」と表示される。リモートに、自分の手元にないコミットがある。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>リモートの変更を取り込む</p><div class="cc"><code><i>$</i> git pull</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>コンフリクトが出たら解消して、add と commit をする</p></div></div><div class="step"><span class="n">3</span><div class="b"><p>もう一度 push する</p><div class="cc"><code><i>$</i> git push</code></div></div></div></div><div class="warn"><b>注意</b><code>git push --force</code> で上書きしません。</div></div></details><details class="case" id="t-divergent"><summary><span class="cq">pull で「divergent branches」と表示された</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　「Need to specify how to reconcile divergent branches」と表示され、pull できない。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>マージで取り込む</p><div class="cc"><code><i>$</i> git pull --no-rebase</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>毎回の設定にする場合</p><div class="cc"><code><i>$</i> git config --global pull.rebase false</code></div></div></div></div></div></details><details class="case" id="t-upstream"><summary><span class="cq">push で「no upstream branch」と表示された</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　新しいブランチを、初めて push しようとした。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>送り先を指定して push する</p><p class="hint">2回目からは git push だけでよい</p><div class="cc"><code><i>$</i> git push -u origin &lt;ブランチ&gt;</code></div></div></div></div><p class="vs"><b>VS Code では</b>　「ブランチの発行」ボタン</p></div></details><details class="case" id="t-publickey"><summary><span class="cq">「Permission denied (publickey)」と表示された</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　SSH で GitHub に接続できない。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>接続を確認する</p><p class="hint">Hi &lt;ユーザー名&gt;! と出れば接続できている</p><div class="cc"><code><i>$</i> ssh -T git@github.com</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>鍵が登録されているか確認し、なければ登録する</p><div class="cc"><code><i>$</i> ssh-add -l</code></div><div class="cc"><span class="ct">Mac</span><code><i>$</i> ssh-add --apple-use-keychain ~/.ssh/id_ed25519</code></div><div class="cc"><span class="ct">Win</span><code><i>$</i> ssh-add $env:USERPROFILE\.ssh\id_ed25519</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>GitHub の Settings →「SSH and GPG keys」に、公開鍵が登録されているか確認する</p><p class="hint">手順はセットアップの「SSH設定」</p></div></div></div></div></details><details class="case" id="t-notfound"><summary><span class="cq">「Repository not found」と表示された</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　clone や push で、リポジトリが見つからないと言われる。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>URL のつづりを確認する</p><div class="cc"><code><i>$</i> git remote -v</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>リポジトリへの招待を承諾しているか確認する</p><p class="hint">GitHub の通知、または招待メールを確認</p></div></div></div></div></details><details class="case" id="t-pr-conflict"><summary><span class="cq">Pull Request に「This branch has conflicts」と表示された</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　PR を出した後で、他の人の変更が先に main に入った。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>GitHub の「Resolve conflicts」で解消するか、手元で main を取り込んで解消する</p><p class="hint">手順は「<a href="#cf3">コンフリクトの解消（Pull Requestで発生）</a>」</p></div></div></div></div></details><details class="case" id="t-pr-base"><summary><span class="cq">Pull Request のマージ先を間違えた</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　base（取り込み先）が main 以外になっていた。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>PR のタイトル右の「Edit」をクリック</p></div></div><div class="step"><span class="n">2</span><div class="b"><p>タイトルの下に出る base のブランチを選び直す</p></div></div></div></div></details></section>
+<section class="sec" id="trb-check"><p class="tag">困ったときの手順書</p><h2>状態が分からない</h2><details class="case" id="t-stashlist"><summary><span class="cq">stash した変更がどこにあるか分からない</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　退避した変更を戻したいが、見当たらない。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>スタッシュの一覧を見る</p><div class="cc"><code><i>$</i> git stash list</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>中身を確認する</p><div class="cc"><code><i>$</i> git stash show -p stash@{0}</code></div></div></div><div class="step"><span class="n">3</span><div class="b"><p>戻す</p><div class="cc"><code><i>$</i> git stash pop</code></div></div></div></div></div></details><details class="case" id="t-whereami"><summary><span class="cq">いまどのブランチで、何が変わっているか分からない</span></summary>
+<div class="cbody"><p class="sym"><b>状況</b>　作業の途中で、状況が分からなくなった。</p><div class="steps"><div class="step"><span class="n">1</span><div class="b"><p>状態を見る</p><p class="hint">ブランチ名と、変更されたファイルが表示される</p><div class="cc"><code><i>$</i> git status</code></div></div></div><div class="step"><span class="n">2</span><div class="b"><p>履歴の全体を見る</p><div class="cc"><code><i>$</i> git log --oneline --graph --all</code></div></div></div></div></div></details></section>
+<header class="chap" id="ch-ref"><p class="cn">第9章</p><h1>早見表・コラム</h1><p class="cs">コマンド早見表と読み物</p></header>
+<section class="sec" id="cs1">
+<p class="tag">コマンド早見表</p><h2>ローカルで使う</h2><table class="cs"><tr><th>コマンド</th><th>用途</th></tr><tr><td class="k">git status</td><td>状態を見る</td></tr><tr><td class="k">git add &lt;ファイル&gt;</td><td>ステージに載せる</td></tr><tr><td class="k">git commit -m "…"</td><td>履歴に残す</td></tr><tr><td class="k">git log --oneline --graph</td><td>履歴を見る</td></tr><tr><td class="k">git diff / --staged</td><td>変更点を見る</td></tr><tr><td class="k">git restore &lt;ファイル&gt;</td><td>変更を取り消す</td></tr><tr><td class="k">git switch -c &lt;名前&gt;</td><td>ブランチを作って移る</td></tr><tr><td class="k">git merge &lt;ブランチ&gt;</td><td>取り込む</td></tr><tr><td class="k">git branch -d &lt;名前&gt;</td><td>ブランチを削除</td></tr></table>
+
+
+</section>
+<section class="sec" id="cs2">
+<p class="tag">コマンド早見表</p><h2>リモートで使う</h2><table class="cs"><tr><th>コマンド</th><th>用途</th></tr><tr><td class="k">git clone &lt;URL&gt;</td><td>リポジトリを手元にコピー</td></tr><tr><td class="k">git remote -v</td><td>リモートを確認</td></tr><tr><td class="k">git push -u origin &lt;ブランチ&gt;</td><td>GitHubに送る</td></tr><tr><td class="k">git fetch</td><td>取得だけ行う</td></tr><tr><td class="k">git pull</td><td>取得して取り込む</td></tr><tr><td class="k">git stash / pop</td><td>作業を退避・復帰</td></tr><tr><td class="k">git revert &lt;ID&gt;</td><td>コミットを打ち消す</td></tr><tr><td class="k">git merge origin/main</td><td>最新を取り込む（コンフリクト解消）</td></tr></table>
+
+
+</section>
+<section class="sec" id="col1">
+<p class="tag">コラム</p><h2>実務事例：仕様書・設計書をMarkdownで管理する</h2><ul class="pts"><li>変更の履歴と理由が、コミットとして残る</li><li>PRで差分を見ながらレビューできる</li><li>Word・Excelのように「最新版はどれ？」とならない</li><li>レビューのコメントが、変更箇所に紐づく</li></ul>
+
+
+</section>
+<section class="sec" id="col2">
+<p class="tag">コラム</p><h2>コミットメッセージの書き方</h2><ul class="pts"><li>何をしたかを、1行で書く（例：追加：○○の説明）</li><li>変更を小さく分けて、こまめにコミットする</li><li>後から読む人が分かる言葉を選ぶ</li></ul>
+
+
+</section>
+<section class="sec" id="col3">
+<p class="tag">コラム</p><h2>.gitignore：載せないファイルを指定する</h2><ul class="pts"><li>パスワード・秘密鍵・個人情報のファイルは、リポジトリに入れない</li><li>リポジトリの直下に .gitignore を作り、ファイル名を1行ずつ書く</li><li>一度コミットしたファイルは、書いても無視されない</li></ul>
+
+
+</section>
+<section class="sec" id="col4">
+<p class="tag">コラム</p><h2>上級者向け：知っておくと便利なコマンド</h2><ul class="pts"><li><code>git blame</code>：行ごとに、誰がいつ変えたかを見る</li><li><code>git cherry-pick</code>：特定のコミットだけを取り込む</li><li><code>git add -p</code>：変更の一部だけをステージに載せる</li></ul><p class="note">詳しくは、巻末の「Git図鑑」を参照してください。</p>
+
+
+
+<ul class="pts"><li><code>git rebase -i</code>：複数のコミットを整理する</li><li><code>git push --force-with-lease</code>：履歴を書き換えたときの安全な強制push</li><li><code>git reflog</code>：消えたように見える履歴を探し出す</li></ul>
+
+
+</section>
+<header class="chap" id="ch-book"><p class="cn">第10章</p><h1>巻末付録 Git図鑑</h1><p class="cs">オプションと逆引き</p></header>
+<section class="sec" id="bk0">
+<p class="tag">巻末付録｜Git図鑑</p><h2>この付録の使い方</h2><div class="crow"><b>対象</b><p>講義で扱ったコマンドの「オプション」と、使用頻度は低いが知っておくと便利なコマンド。</p></div><div class="crow"><b>読み方</b><p>「できること」で概要をつかみ、「こんなときに」で出番を想像する。</p></div><div class="crow"><b>注意</b><p>★ が付いたものは履歴や作業内容を失う可能性があります。練習用ブランチで試してください。</p></div><p class="lead">詳細は git help &lt;コマンド名&gt; で確認できます。</p>
+
+
+</section>
+<section class="sec" id="bk1">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑① status / log のオプション</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">git status -s</td><td>短い表示（?? は未追跡、M は変更）</td><td>ファイルが多いとき一覧で見たい</td></tr><tr><td class="k">git status -b</td><td>ブランチ情報も1行目に表示</td><td>どのブランチかも併せて見たい</td></tr><tr><td class="k">git log --oneline</td><td>1コミット1行</td><td>履歴をざっと眺めたい</td></tr><tr><td class="k">git log --graph</td><td>枝分かれを線で表示</td><td>ブランチの合流を確認したい</td></tr><tr><td class="k">git log --all</td><td>すべてのブランチを対象にする</td><td>他ブランチも含めて確認したい</td></tr><tr><td class="k">git log --decorate</td><td>ブランチ名・タグ名を表示</td><td>HEADやoriginの位置を知りたい</td></tr></table>
+
+
+</section>
+<section class="sec" id="bk2">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑② log の絞り込み</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">git log -5</td><td>最新5件だけ</td><td>長い履歴を短く見たい</td></tr><tr><td class="k">git log -p</td><td>差分つきで表示</td><td>各コミットの中身まで読みたい</td></tr><tr><td class="k">git log --stat</td><td>変更ファイルの一覧と行数</td><td>どのファイルが変わったか知りたい</td></tr><tr><td class="k">git log --author="名前"</td><td>作者で絞る</td><td>特定の人の変更を探す</td></tr><tr><td class="k">git log --since="2 weeks ago"</td><td>期間で絞る</td><td>最近2週間の変更だけ見たい</td></tr><tr><td class="k">git log --grep="語"　／　-- &lt;ファイル&gt;</td><td>メッセージ・ファイルで絞る</td><td>あの修正はどのコミットだったか探す</td></tr></table>
+
+
+</section>
+<section class="sec" id="bk3">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑③ diff / show のオプション</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">git diff --staged</td><td>ステージ済みの差分</td><td>コミット直前の最終確認</td></tr><tr><td class="k">git diff HEAD</td><td>ステージ済み＋未ステージの両方</td><td>いまの変更の全体像を見たい</td></tr><tr><td class="k">git diff --stat</td><td>ファイルごとの変更行数だけ</td><td>変更の規模を把握したい</td></tr><tr><td class="k">git diff --name-only</td><td>変更ファイル名だけ</td><td>変更したファイルの一覧がほしい</td></tr><tr><td class="k">git diff A..B</td><td>2つのブランチ・コミット間の差</td><td>マージ前に違いを確認したい</td></tr><tr><td class="k">git show &lt;ID&gt;</td><td>1つのコミットの内容</td><td>特定のコミットを詳しく見たい</td></tr></table>
+
+
+</section>
+<section class="sec" id="bk4">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑④ add / commit のオプション</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">git add .</td><td>カレントフォルダの変更をすべてステージ</td><td>まとめて記録したい（不要ファイルに注意）</td></tr><tr><td class="k">git add -p</td><td>変更を部分ごとに選んでステージ</td><td>1ファイルの中で目的が混ざったとき</td></tr><tr><td class="k">git commit -am "…"</td><td>追跡済みファイルをadd＋commit</td><td>小さな修正を素早く記録したい</td></tr><tr><td class="k">git commit --amend ★</td><td>直前のコミットを作り直す</td><td>メッセージの誤字・add忘れ（push前のみ）</td></tr><tr><td class="k">git commit --amend --no-edit ★</td><td>メッセージはそのまま内容だけ追加</td><td>ファイルの追加忘れを直したい</td></tr><tr><td class="k">git commit -v</td><td>差分を見ながらメッセージを書く</td><td>何を記録するのか確認しながら書きたい</td></tr></table><p class="note">★ push済みのコミットには使わないでください（履歴が書き換わります）。</p>
+
+
+</section>
+<section class="sec" id="bk5">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑⑤ restore / switch / branch のオプション</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">git restore --source=&lt;ID&gt; &lt;ファイル&gt;</td><td>過去のコミット時点の内容に戻す</td><td>1ファイルだけ昔の状態を取り出したい</td></tr><tr><td class="k">git restore -p</td><td>変更を部分ごとに選んで破棄 ★</td><td>一部の変更だけ捨てたい</td></tr><tr><td class="k">git switch -</td><td>直前のブランチに戻る</td><td>2つのブランチを行き来したい</td></tr><tr><td class="k">git switch --detach &lt;ID&gt;</td><td>特定のコミットを見に行く</td><td>過去の状態を動かして確認したい</td></tr><tr><td class="k">git branch -m 新名</td><td>ブランチ名を変更</td><td>名前を付け間違えた</td></tr><tr><td class="k">git branch --merged　／　-vv</td><td>マージ済み・追跡先つきの一覧</td><td>片付けてよいブランチを探す</td></tr></table>
+
+
+</section>
+<section class="sec" id="bk6">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑⑥ reset の3つのモード</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">git reset --soft HEAD~1</td><td>コミットだけ取り消す（変更はステージに残る）</td><td>コミットをやり直したい</td></tr><tr><td class="k">git reset --mixed HEAD~1</td><td>コミットとステージを取り消す（編集は残る）。省略時の既定</td><td>ステージも含めて整理し直したい</td></tr><tr><td class="k">git reset --hard HEAD~1 ★</td><td>コミット・ステージ・編集をすべて捨てる</td><td>完全に元の状態に戻したい（要注意）</td></tr><tr><td class="k">git reset &lt;ファイル&gt;</td><td>ステージだけ解除</td><td>addを取り消したい</td></tr><tr><td class="k">git revert &lt;ID&gt;</td><td>打ち消しのコミットを追加（履歴は残る）</td><td>push済みの変更を取り消したい</td></tr><tr><td class="k">git reflog</td><td>HEADの移動履歴を表示</td><td>reset --hard で消した履歴を探す</td></tr></table><p class="note">reset は履歴を書き換える操作、revert は履歴に打ち消しを足す操作です。</p>
+
+
+</section>
+<section class="sec" id="bk7">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑⑦ stash のオプション</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">git stash push -m "メモ"</td><td>名前をつけて退避</td><td>複数退避するとき見分けたい</td></tr><tr><td class="k">git stash -u</td><td>未追跡ファイルも退避</td><td>新規ファイルも一緒に避けたい</td></tr><tr><td class="k">git stash list</td><td>退避の一覧</td><td>何が退避されているか確認</td></tr><tr><td class="k">git stash show -p</td><td>退避の中身を差分で表示</td><td>戻す前に中身を確認</td></tr><tr><td class="k">git stash apply</td><td>適用するが退避は残す</td><td>別のブランチにも同じ変更を入れたい</td></tr><tr><td class="k">git stash drop　／　clear ★</td><td>退避を削除</td><td>不要になった退避を整理</td></tr></table>
+
+
+</section>
+<section class="sec" id="bk8">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑⑧ merge / rebase / cherry-pick</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">git merge --no-ff</td><td>必ず合流のコミットを作る</td><td>ブランチの存在を履歴に残したい</td></tr><tr><td class="k">git merge --squash</td><td>変更を1つにまとめてステージ</td><td>細かいコミットを1つにして取り込みたい</td></tr><tr><td class="k">git merge --abort</td><td>マージを中止して元に戻す</td><td>コンフリクトで迷子になった</td></tr><tr><td class="k">git rebase main</td><td>ブランチの土台を最新のmainに付け替える ★</td><td>履歴を一直線にしたい（push前のみ）</td></tr><tr><td class="k">git rebase -i HEAD~3 ★</td><td>直近3件のコミットを整理</td><td>コミットの統合・並べ替え・メッセージ修正</td></tr><tr><td class="k">git cherry-pick &lt;ID&gt;</td><td>特定のコミットだけ取り込む</td><td>別ブランチの修正だけ欲しい</td></tr></table>
+
+
+</section>
+<section class="sec" id="bk9">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑⑨ remote / fetch / pull / push のオプション</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">git fetch --prune</td><td>リモートで消えたブランチ情報も整理</td><td>古い origin/xxx を消したい</td></tr><tr><td class="k">git pull --rebase</td><td>mergeではなくrebaseで取り込む</td><td>不要な合流コミットを作りたくない</td></tr><tr><td class="k">git pull --ff-only</td><td>早送りできる時だけ取り込む</td><td>意図しない合流を防ぎたい</td></tr><tr><td class="k">git push -u origin &lt;ブランチ&gt;</td><td>接続先を覚えさせて送る</td><td>初回のpush</td></tr><tr><td class="k">git push --force-with-lease ★</td><td>他の人の更新がない時だけ強制push</td><td>rebase後に送り直したい</td></tr><tr><td class="k">git push --tags　／　remote -v</td><td>タグを送る／接続先を確認</td><td>リリース時／接続先を調べたい</td></tr></table>
+
+
+</section>
+<section class="sec" id="bk10">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑⑩ 調べる・印をつけるコマンド</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">git blame &lt;ファイル&gt;</td><td>行ごとに、最後に変えた人・コミットを表示</td><td>この行はいつ・誰が・なぜ変えたか</td></tr><tr><td class="k">git blame -L 10,20 &lt;ファイル&gt;</td><td>行範囲を指定</td><td>気になる行だけ調べたい</td></tr><tr><td class="k">git bisect start / good / bad</td><td>二分探索で、不具合の入ったコミットを特定</td><td>いつから動かなくなったか探す</td></tr><tr><td class="k">git tag v1.0</td><td>コミットに名前（版）を付ける</td><td>リリースの区切りを残したい</td></tr><tr><td class="k">git tag -a v1.0 -m "メモ"</td><td>説明付きのタグ</td><td>リリースノート代わりに残したい</td></tr><tr><td class="k">git grep "語"</td><td>リポジトリ内のファイルを検索</td><td>どこで使われているか探す</td></tr></table>
+
+
+</section>
+<section class="sec" id="bk11">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑⑪ config と エイリアス</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">git config --global alias.st status</td><td>git st で status と打てる</td><td>長いコマンドを短くしたい</td></tr><tr><td class="k">git config --global pull.rebase true</td><td>pull の既定をrebaseにする</td><td>毎回オプションを付けたくない</td></tr><tr><td class="k">git config --local user.email "…"</td><td>このリポジトリだけ別のメール</td><td>案件ごとに作者情報を変えたい</td></tr><tr><td class="k">git config --global core.autocrlf …</td><td>改行コードの扱い（LF/CRLF）</td><td>Windowsとの間で警告が出るとき</td></tr><tr><td class="k">git config --list --show-origin</td><td>設定の値と、その出どころ</td><td>どの設定が効いているか調べたい</td></tr><tr><td class="k">git config --global --unset &lt;キー&gt;</td><td>設定を削除</td><td>誤った設定を消したい</td></tr></table>
+
+
+</section>
+<section class="sec" id="bk12">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑⑫ .gitignore の書き方</h2><table class="bk"><tr><th>コマンド・オプション</th><th>できること</th><th>こんなときに</th></tr><tr><td class="k">node_modules/</td><td>フォルダごと無視</td><td>依存ライブラリを載せない</td></tr><tr><td class="k">*.log</td><td>拡張子で無視</td><td>ログファイルを載せない</td></tr><tr><td class="k">.env</td><td>特定のファイルを無視</td><td>秘密情報を載せない</td></tr><tr><td class="k">!important.log</td><td>無視の例外</td><td>一部だけは載せたい</td></tr><tr><td class="k">/build</td><td>リポジトリ直下のbuildだけ</td><td>同名の別フォルダは対象外にしたい</td></tr><tr><td class="k">git rm --cached &lt;ファイル&gt;</td><td>追跡だけやめる（ファイルは残す）</td><td>載せてしまったファイルを管理から外す</td></tr></table><p class="note">.gitignore は「これから」に効く設定です。載せてしまった秘密情報は、履歴に残ります。</p>
+
+
+</section>
+<section class="sec" id="bk13">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑⑬ コミットの指し方</h2><table class="bk"><tr><th>書き方</th><th>意味</th><th>こんなときに</th></tr><tr><td class="k">HEAD</td><td>いま見ているコミット</td><td>最新のコミットを指定</td></tr><tr><td class="k">HEAD~1　／　HEAD^</td><td>1つ前のコミット</td><td>直前のコミットを指定</td></tr><tr><td class="k">HEAD~3</td><td>3つ前のコミット</td><td>少し前に戻りたい</td></tr><tr><td class="k">main..feature</td><td>mainにない、feature側のコミット</td><td>取り込み前の差分を確認</td></tr><tr><td class="k">origin/main</td><td>最後にfetchした時点のリモートのmain</td><td>手元のmainと差を比べたい</td></tr><tr><td class="k">@{u}</td><td>いまのブランチの追跡先</td><td>pushの前に差を確認</td></tr></table>
+
+
+</section>
+<section class="sec" id="bk14">
+<p class="tag">巻末付録｜Git図鑑</p><h2>図鑑⑭ こんなときは　逆引き</h2><table class="bk"><tr><th>困りごと</th><th>対処</th><th>メモ</th></tr><tr><td class="k">間違えてmainで編集してしまった</td><td>git stash → git switch -c → git stash pop</td><td>コミット前</td></tr><tr><td class="k">直前のコミットメッセージを直したい</td><td>git commit --amend</td><td>push前のみ</td></tr><tr><td class="k">commitを取り消したい（編集は残す）</td><td>git reset --soft HEAD~1</td><td>push前のみ</td></tr><tr><td class="k">push済みの変更を取り消したい</td><td>git revert &lt;ID&gt;</td><td>履歴を残す安全な方法</td></tr><tr><td class="k">消してしまった履歴を探したい</td><td>git reflog</td><td>通常30〜90日は残る</td></tr><tr><td class="k">pushが rejected になった</td><td>git pull → git push</td><td>原因はリモートが先に進んでいること</td></tr></table>
+
+
+</section>
+<footer><a href="#top">ページの先頭へ</a></footer></main>
+<script>(function(){
+  // copy buttons
+  document.querySelectorAll('.cc code').forEach(function(c){
+    var b=document.createElement('button');b.className='cp';b.type='button';b.textContent='コピー';
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      var t=c.cloneNode(true);t.querySelectorAll('i,.cp').forEach(function(x){x.remove()});
+      var s=t.textContent.trim();
+      var done=function(){b.textContent='コピー済';b.classList.add('ok');setTimeout(function(){b.textContent='コピー';b.classList.remove('ok')},1400)};
+      if(navigator.clipboard){navigator.clipboard.writeText(s).then(done,function(){fallback(s);done()})}else{fallback(s);done()}
+    });
+    c.appendChild(b);
+  });
+  function fallback(s){var a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+
+  var side=document.getElementById('side');
+  var chs=[].slice.call(side.querySelectorAll('.nch'));
+  // menu (mobile)
+  var mq=window.matchMedia('(max-width:900px)');
+  document.getElementById('menu').addEventListener('click',function(){
+    if(mq.matches)document.body.classList.toggle('nav');
+    else{var c=document.body.classList.toggle('navclosed');try{localStorage.setItem('navclosed',c?'1':'0')}catch(e){}}
+  });
+  try{if(localStorage.getItem('navclosed')==='1')document.body.classList.add('navclosed')}catch(e){}
+  side.addEventListener('click',function(e){if(e.target.closest('a')&&mq.matches)document.body.classList.remove('nav')});
+  // current section highlight
+  var links={};side.querySelectorAll('.nch ul a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  var chLinks={};chs.forEach(function(li){chLinks[li.querySelector('.nct').getAttribute('href').slice(1)]=li});
+  var secs=[].slice.call(document.querySelectorAll('.sec,.chap'));
+  var cur=null;
+  function mark(id){
+    var a=links[id];var li=a?a.closest('.nch'):chLinks[id];
+    if(!li)return;
+    chs.forEach(function(x){x.classList.toggle('open',x===li)});
+    if(cur)cur.classList.remove('cur');
+    if(a){a.classList.add('cur');cur=a;
+      var r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();
+      if(r.top<sr.top+40||r.bottom>sr.bottom-40)side.scrollTop+=r.top-sr.top-sr.height/3;}
+  }
+  var ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;var y=90,best=null;
+      for(var i=0;i<secs.length;i++){var t=secs[i].getBoundingClientRect().top;if(t<=y)best=secs[i];else break;}
+      if(best)mark(best.id);
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // open <details> when jumped to
+  function openHash(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(el&&el.tagName==='DETAILS'){el.open=true;}}
+  window.addEventListener('hashchange',openHash);openHash();
+})();
+</script>
+</body></html>
